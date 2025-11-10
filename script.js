@@ -1,4 +1,21 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const languageSelect = document.getElementById('language-select');
+
+    const changeLanguage = (lang) => {
+        document.querySelectorAll('[data-translate]').forEach(element => {
+            const key = element.getAttribute('data-translate');
+            if (element.placeholder) {
+                element.placeholder = translations[lang][key];
+            } else {
+                element.textContent = translations[lang][key];
+            }
+        });
+    };
+
+    languageSelect.addEventListener('change', (event) => {
+        changeLanguage(event.target.value);
+    });
+
     const skills = [
         "Software Infrastructure", "Artificial Intelligence (AI)", "Java", "Scala", "Spring",
         "Continuous Integration", "Continuous Delivery", "Agile", "Scrum", "Kanban",
