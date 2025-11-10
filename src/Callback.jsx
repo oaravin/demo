@@ -12,7 +12,7 @@ const Callback = () => {
 
       if (code) {
         try {
-          const response = await fetch('https://demo-lagos.vercel.app/api/auth-server', {
+          const response = await fetch('/api/auth-server/exchange_token', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -24,11 +24,11 @@ const Callback = () => {
 
           if (data.access_token) {
             localStorage.setItem('strava_access_token', data.access_token);
-            navigate('/');
+            window.location.href = '/';
           }
         } catch (error) {
           console.error('Error fetching access token:', error);
-          navigate('/');
+          window.location.href = '/';
         }
       }
     };

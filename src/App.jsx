@@ -6,16 +6,17 @@ import Dashboard from './Dashboard';
 function App() {
   const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [accessToken, setAccessToken] = useState(null);
 
   useEffect(() => {
+    const token = localStorage.getItem('strava_access_token');
+    setAccessToken(token);
+
     const fetchActivities = async () => {
-      const accessToken = localStorage.getItem('strava_access_token');
-
-      if (accessToken) {
-        const activities = await getActivities();
-        setActivities(activities);
+      if (token) {
+        const fetchedActivities = await getActivities();
+        setActivities(fetchedActivities);
       }
-
       setLoading(false);
     };
 
@@ -41,15 +42,21 @@ function App() {
   return (
     <>
       <h1>Running Profile</h1>
-      {activities.length > 0 ? (
+      {accessToken ? (
         <div>
           <Dashboard activities={activities} />
-          <h2>Your Activities</h2>
-          <ul>
-            {activities.map((activity) => (
-              <li key={activity.id}>{activity.name} - {(activity.distance / 1000).toFixed(2)} km</li>
-            ))}
-          </ul>
+          {activities.length > 0 ? (
+            <>
+              <h2>Your Activities</h2>
+              <ul>
+                {activities.map((activity) => (
+                  <li key={activity.id}>{activity.name} - {(activity.distance / 1000).toFixed(2)} km</li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p>No activities found. Sync your Strava to see your stats!</p>
+          )}
         </div>
       ) : (
         <button onClick={handleLogin}>Connect with Strava</button>
