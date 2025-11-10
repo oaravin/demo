@@ -12,7 +12,7 @@ const Callback = () => {
 
       if (code) {
         try {
-          const response = await fetch('https://demo-lagos.vercel.app/api/auth-server', {
+          const response = await fetch('/api/auth-server/exchange_token', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
