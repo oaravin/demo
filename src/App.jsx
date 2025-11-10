@@ -23,9 +23,8 @@ function App() {
   }, []);
 
   const handleLogin = () => {
-    // Replace with your Strava client ID
-    const clientId = 'YOUR_CLIENT_ID';
-    const redirectUri = 'http://localhost:3000/callback';
+    const clientId = import.meta.env.VITE_STRAVA_CLIENT_ID;
+    const redirectUri = 'http://localhost:5173/callback';
     const responseType = 'code';
     const approvalPrompt = 'auto';
     const scope = 'read,activity:read_all';
