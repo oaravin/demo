@@ -13,6 +13,7 @@ const Callback = () => {
       if (code) {
         try {
           const response = await fetch('https://demo-lagos.vercel.app/api/auth-server', {
+
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
