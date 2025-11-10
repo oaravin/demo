@@ -23,8 +23,8 @@ function App() {
   }, []);
 
   const handleLogin = () => {
-    const clientId = import.meta.env.VITE_STRAVA_CLIENT_ID;
-    const redirectUri = 'http://localhost:5173/callback';
+    const clientId = "YOUR_STRAVA_CLIENT_ID";
+    const redirectUri = 'https://demo-lagos.vercel.app/callback';
     const responseType = 'code';
     const approvalPrompt = 'auto';
     const scope = 'read,activity:read_all';
