@@ -9,7 +9,9 @@ function App() {
   const [accessToken, setAccessToken] = useState(null);
 
   useEffect(() => {
+    console.log('App component mounted.');
     const token = localStorage.getItem('strava_access_token');
+    console.log('Access token from localStorage:', token);
     setAccessToken(token);
 
     const fetchActivities = async () => {
