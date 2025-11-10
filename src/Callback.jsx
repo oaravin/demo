@@ -24,11 +24,11 @@ const Callback = () => {
 
           if (data.access_token) {
             localStorage.setItem('strava_access_token', data.access_token);
-            navigate('/');
+            window.location.href = '/';
           }
         } catch (error) {
           console.error('Error fetching access token:', error);
-          navigate('/');
+          window.location.href = '/';
         }
       }
     };
