@@ -24,7 +24,7 @@ function App() {
 
   const handleLogin = () => {
     const clientId = import.meta.env.VITE_STRAVA_CLIENT_ID;
-    const redirectUri = 'http://localhost:5173/callback';
+    const redirectUri = import.meta.env.VITE_REDIRECT_URI;
     const responseType = 'code';
     const approvalPrompt = 'auto';
     const scope = 'read,activity:read_all';

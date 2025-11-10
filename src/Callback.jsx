@@ -12,7 +12,7 @@ const Callback = () => {
 
       if (code) {
         try {
-          const response = await fetch('http://localhost:3001/exchange_token', {
+          const response = await fetch(import.meta.env.VITE_TOKEN_EXCHANGE_URL, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
