@@ -12,7 +12,7 @@ const Callback = () => {
 
       if (code) {
         try {
-          const response = await fetch('http://localhost:3001/exchange_token', {
+          const response = await fetch('/api/auth-server/exchange_token', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',

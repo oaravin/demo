@@ -10,8 +10,8 @@ const port = 3001;
 app.use(cors());
 app.use(express.json());
 
-const STRAVA_CLIENT_ID = process.env.VITE_STRAVA_CLIENT_ID;
-const STRAVA_CLIENT_SECRET = process.env.VITE_STRAVA_CLIENT_SECRET;
+const STRAVA_CLIENT_ID = '184754';
+const STRAVA_CLIENT_SECRET = 'ad0a51b8a437acdd95a4c62e84cb6084c101159c';
 
 app.post('/exchange_token', async (req, res) => {
   const { code } = req.body;
@@ -35,6 +35,4 @@ app.post('/exchange_token', async (req, res) => {
   }
 });
 
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
-});
+module.exports = app;
