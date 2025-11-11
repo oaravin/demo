@@ -13,6 +13,7 @@ const STRAVA_CLIENT_ID = '184754';
 const STRAVA_CLIENT_SECRET = 'ad0a51b8a437acdd95a4c62e84cb6084c101159c';
 
 app.post('/exchange_token', async (req, res) => {
+  console.log('Request body:', req.body);
   const { code } = req.body;
 
   if (!code) {
@@ -27,6 +28,7 @@ app.post('/exchange_token', async (req, res) => {
       grant_type: 'authorization_code',
     });
 
+    console.log('Strava API response:', response.data);
     res.json(response.data);
   } catch (error) {
     console.error('Error exchanging token:', error.response ? error.response.data : error.message);
