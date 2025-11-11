@@ -9,6 +9,7 @@ const Callback = () => {
     const handleCallback = async () => {
       const searchParams = new URLSearchParams(location.search);
       const code = searchParams.get('code');
+      console.log('Authorization code:', code);
 
       if (code) {
         try {
@@ -21,6 +22,7 @@ const Callback = () => {
           });
 
           const data = await response.json();
+          console.log('Token exchange response:', data);
 
           if (data.access_token) {
             localStorage.setItem('strava_access_token', data.access_token);
