@@ -1,5 +1,18 @@
 {
+  "functions": {
+    "api/auth-server.cjs": {
+      "memory": 128
+    }
+  },
   "rewrites": [
+    {
+      "source": "/api/auth-server/(.*)",
+      "destination": "/api/auth-server.cjs"
+    },
+    {
+      "source": "/callback",
+      "destination": "/index.html"
+    },
     {
       "source": "/(.*)",
       "destination": "/index.html"
