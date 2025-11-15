@@ -1,32 +1,16 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const skills = [
-        "Software Infrastructure", "Artificial Intelligence (AI)", "Java", "Scala", "Spring",
-        "Continuous Integration", "Continuous Delivery", "Agile", "Scrum", "Kanban",
-        "Cloud Computing", "AWS", "Neural Networks"
-    ];
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
 
-    const skillsCloud = document.getElementById('skills-cloud');
+            const target = document.querySelector(this.getAttribute('href'));
 
-    skills.forEach(skill => {
-        const skillElement = document.createElement('div');
-        skillElement.classList.add('skill-item');
-        skillElement.textContent = skill;
-        skillElement.style.fontSize = `${Math.random() * 1.5 + 0.8}em`;
-        skillsCloud.appendChild(skillElement);
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
             }
         });
-    }, {
-        threshold: 0.1
-    });
-
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
-        observer.observe(section);
     });
 });
