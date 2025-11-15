@@ -13,4 +13,24 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    const languageSwitcher = document.getElementById('language-switcher');
+    const translatableElements = document.querySelectorAll('[data-key]');
+
+    const setLanguage = (lang) => {
+        translatableElements.forEach(element => {
+            const key = element.getAttribute('data-key');
+            if (translations[lang] && translations[lang][key]) {
+                element.innerHTML = translations[lang][key];
+            }
+        });
+        document.documentElement.lang = lang;
+    };
+
+    languageSwitcher.addEventListener('change', (event) => {
+        setLanguage(event.target.value);
+    });
+
+    // Set initial language
+    setLanguage('en');
 });
