@@ -7,6 +7,7 @@ import {
 import App from './App.jsx'
 import Callback from './Callback.jsx';
 import './index.css'
+import './i18n';
 
 const router = createBrowserRouter([
   {
