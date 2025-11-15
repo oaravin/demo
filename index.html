@@ -3,80 +3,185 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oleg Aravin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Jules - Your Autonomous Coding Partner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>Oleg Aravin</h1>
-        <h2>Software Engineer</h2>
+        <nav>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#demo">Demo</a>
+                <a href="#get-started">Get Started</a>
+            </div>
+            <a href="https://jules.google.com" class="nav-button">Try Jules Today</a>
+        </nav>
     </header>
 
     <main>
-        <section id="about">
-            <h2><i class="fas fa-user"></i> About Me</h2>
-            <p>
-                As a Staff Software Engineer at Google, I'm the lead developer for Jules, the AI coding agent. With over 15 years in the tech industry, I've built everything from mobile apps to AI systems. My passion is crafting tools that empower developers and turning cutting-edge AI into practical solutions for everyday coding challenges.
-            </p>
+        <section id="home" class="hero">
+            <h1>Meet Jules, Your Autonomous Coding Partner</h1>
+            <h2>The Future of Software Development is Here.</h2>
+            <div class="logos">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google Logo" class="google-logo">
+            </div>
         </section>
 
-        <section id="experience">
-            <h2><i class="fas fa-briefcase"></i> Experience</h2>
+        <section id="about">
+            <h2>From Turbo Pascal to Jules – 30 Years of Coding</h2>
             <div class="timeline">
-                <div class="timeline-item" data-year="2022 - Present">
-                    <div class="timeline-content">
-                        <h3><img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google logo" class="company-logo"> Google</h3>
-                        <h4>Staff Software Engineer</h4>
-                        <p>Expanding the Jules product ecosystem and leading AI core infrastructure development.</p>
-                    </div>
+                <div class="timeline-item">
+                    <p><strong>1995:</strong> First line of code. No Stack Overflow, just a cranky compiler.</p>
+                </div>
+                <div class="timeline-item">
+                    <p><strong>2000s:</strong> Rise of modern IDEs. Syntax highlighting felt like magic.</p>
+                </div>
+                <div class="timeline-item">
+                    <p><strong>Late 2010s:</strong> AI pair programmers arrive, suggesting code line-by-line.</p>
+                </div>
+                <div class="timeline-item">
+                    <p><strong>2025:</strong> The era of AI agents. Autonomously handling entire tasks for a 10x productivity boost.</p>
                 </div>
             </div>
         </section>
 
-        <section id="education">
-            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
-            <p><strong>Saratov State University named after N.G.Chernyshevsky</strong></p>
-            <p>Master's, Mathematics and programming (2003 - 2008)</p>
-        </section>
-
-        <section id="licenses">
-            <h2><i class="fas fa-certificate"></i> Licenses & Certifications</h2>
-            <ul>
-                <li>Functional Programming Principles in Scala</li>
-                <li>Computer Networks</li>
-            </ul>
-        </section>
-
-        <section id="skills">
-            <h2><i class="fas fa-cogs"></i> Skills</h2>
-            <div id="skills-cloud"></div>
-        </section>
-
-        <section id="sports">
-            <h2><i class="fas fa-running"></i> Ultra Running and Sports</h2>
-            <p>
-                When I'm not coding, you can find me hitting the trails for an ultra run. I'm passionate about endurance sports and always looking for the next challenge.
-            </p>
-            <div class="runner-container">
-                <div class="runner"></div>
+        <section id="features">
+            <h2>Meet Jules: Google’s Autonomous Coding Agent</h2>
+            <p>Jules is an AI-powered coding agent that works on your codebase in the background. It's not a code completion sidekick, but an autonomous teammate that reads your code, understands your intent, and gets to work.</p>
+            <h3>How It Works</h3>
+            <div class="how-it-works">
+                <div class="step">
+                    <h4>Connect</h4>
+                    <p>Link Jules to your GitHub repository.</p>
+                </div>
+                <div class="step">
+                    <h4>Describe</h4>
+                    <p>Assign a task in natural language, like “fix this bug” or “add dark mode.”</p>
+                </div>
+                <div class="step">
+                    <h4>Execute</h4>
+                    <p>Jules spins up a cloud VM, codes, runs tests, and iterates autonomously.</p>
+                </div>
+                <div class="step">
+                    <h4>Deliver</h4>
+                    <p>Jules opens a completed Pull Request for you to review and merge.</p>
+                </div>
+            </div>
+            <h3>Key Features</h3>
+            <div class="key-features">
+                <div class="feature">
+                    <h4>Full Project Awareness</h4>
+                    <p>Considers your entire repo context.</p>
+                </div>
+                <div class="feature">
+                    <h4>Plan & Approve</h4>
+                    <p>Drafts a plan and asks for your OK before coding.</p>
+                </div>
+                <div class="feature">
+                    <h4>GitHub Integration</h4>
+                    <p>Assign issues to "Jules" like a team member.</p>
+                </div>
+                <div class="feature">
+                    <h4>Privacy-Focused</h4>
+                    <p>Runs in an isolated sandbox; your code is not used for training.</p>
+                </div>
             </div>
         </section>
 
-        <section id="contact">
-            <h2><i class="fas fa-envelope"></i> Contact Me</h2>
-            <form id="contact-form" action="mailto:oleg.aravin@example.com" method="post" enctype="text/plain">
-                <input type="text" name="name" placeholder="Your Name" required>
-                <input type="email" name="email" placeholder="Your Email" required>
-                <textarea name="message" placeholder="Your Message" required></textarea>
-                <button type="submit">Send</button>
-            </form>
+        <section id="difference">
+            <h2>Interactive Assistant vs. Autonomous Agent</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>👩‍💻 IDE Copilots (e.g. GitHub Copilot)</th>
+                        <th>🤖 Autonomous Agents (Jules)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Lives in your IDE, suggests code as you type.</td>
+                        <td>Lives in the cloud, works on tasks in the background.</td>
+                    </tr>
+                    <tr>
+                        <td>Interactive: You guide it step-by-step.</td>
+                        <td>Asynchronous: You delegate a whole task.</td>
+                    </tr>
+                    <tr>
+                        <td>Scope: Usually a single file or function.</td>
+                        <td>Scope: Entire project context, can modify multiple files.</td>
+                    </tr>
+                    <tr>
+                        <td>Output: Code snippets in your editor.</td>
+                        <td>Output: A complete Pull Request.</td>
+                    </tr>
+                    <tr>
+                        <td>Role: You're in the driver's seat.</td>
+                        <td>Role: You supervise.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="demo">
+            <h2>Live Demo: Adding "Dark Mode" to a Web App</h2>
+            <p>See how Jules takes a simple request from a GitHub issue, creates a plan, writes the code, and delivers a complete Pull Request—all in minutes.</p>
+        </section>
+
+        <section id="capabilities">
+            <h2>What Jules Can Do Today (and What's Coming)</h2>
+            <div class="capabilities-grid">
+                <div class="capability">
+                    <h4>Bug Fixes</h4>
+                    <p>Diagnose and patch bugs from a simple description.</p>
+                </div>
+                <div class="capability">
+                    <h4>Test Generation</h4>
+                    <p>Write unit and integration tests to increase code coverage.</p>
+                </div>
+                <div class="capability">
+                    <h4>Deep GitHub Integration</h4>
+                    <p>Assign tasks via GitHub Issues and get a PR back.</p>
+                </div>
+                <div class="capability">
+                    <h4>Multi-Language Support</h4>
+                    <p>Works great with Python, JavaScript/TypeScript, Go, Java, Rust, and more.</p>
+                </div>
+                <div class="capability coming-soon">
+                    <h4>Coming Soon</h4>
+                    <p>Proactive suggestions, multi-repo support, and deeper integrations with tools like Slack and Jira.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="get-started">
+            <h1>Try Jules Today – Your New Coding Partner</h1>
+            <p>Jules is now in Public GA and free to start. No waitlist.</p>
+            <a href="https://jules.google.com" class="cta-button">Sign Up with GitHub</a>
+            <ul>
+                <li>Sign up at and connect your GitHub account.</li>
+                <li>Assign tasks via our web UI or directly within GitHub issues.</li>
+                <li>Get 15 free tasks per day to experiment and boost your productivity.</li>
+            </ul>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2024 Oleg Aravin</p>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google Logo">
+                <p>"Happy Coding with Jules!"</p>
+            </div>
+            <div class="footer-links">
+                <h4>Links</h4>
+                <a href="https://jules.google.com">Main Site</a>
+                <a href="https://discord.gg/googlelabs">Community</a>
+                <a href="#">LinkedIn</a>
+            </div>
+        </div>
+        <p class="copyright">© 2025 Google LLC.</p>
     </footer>
 
     <script src="script.js"></script>
