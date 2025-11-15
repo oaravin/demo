@@ -14,23 +14,27 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    const languageSwitcher = document.getElementById('language-switcher');
-    const translatableElements = document.querySelectorAll('[data-key]');
+    const languageSelector = document.getElementById('language-selector');
 
-    const setLanguage = (lang) => {
-        translatableElements.forEach(element => {
+    const setLanguage = async (language) => {
+        const response = await fetch(`locales/${language}.json`);
+        const translations = await response.json();
+
+        document.querySelectorAll('[data-key]').forEach(element => {
             const key = element.getAttribute('data-key');
-            if (translations[lang] && translations[lang][key]) {
-                element.innerHTML = translations[lang][key];
+            if (translations[key]) {
+                element.textContent = translations[key];
             }
         });
-        document.documentElement.lang = lang;
     };
 
-    languageSwitcher.addEventListener('change', (event) => {
+    languageSelector.addEventListener('change', (event) => {
         setLanguage(event.target.value);
     });
 
-    // Set initial language
-    setLanguage('en');
+    // Set initial language based on browser settings or default to English
+    const userLang = navigator.language.split('-')[0];
+    const initialLang = Array.from(languageSelector.options).some(opt => opt.value === userLang) ? userLang : 'en';
+    languageSelector.value = initialLang;
+    setLanguage(initialLang);
 });
