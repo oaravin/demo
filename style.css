@@ -72,13 +72,6 @@ section {
     margin: 2rem 0;
 }
 
-.logo-placeholder, .squid-placeholder, .timeline-icon, .step-icon, .feature-icon, .demo-visual, .capability-icon {
-    border: 2px dashed #ccc;
-    padding: 1rem;
-    text-align: center;
-    color: #999;
-}
-
 .google-logo {
     height: 50px;
 }
