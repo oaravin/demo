@@ -3,81 +3,316 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oleg Aravin</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <title>Meet Jules, Your Autonomous Coding Partner</title>
+    <link rel="stylesheet" href="presentation.css">
 </head>
 <body>
-    <header>
-        <h1>Oleg Aravin</h1>
-        <h2>Software Engineer</h2>
-    </header>
-
-    <main>
-        <section id="about">
-            <h2><i class="fas fa-user"></i> About Me</h2>
-            <p>
-                As a Staff Software Engineer at Google, I'm the lead developer for Jules, the AI coding agent. With over 15 years in the tech industry, I've built everything from mobile apps to AI systems. My passion is crafting tools that empower developers and turning cutting-edge AI into practical solutions for everyday coding challenges.
-            </p>
-        </section>
-
-        <section id="experience">
-            <h2><i class="fas fa-briefcase"></i> Experience</h2>
-            <div class="timeline">
-                <div class="timeline-item" data-year="2022 - Present">
-                    <div class="timeline-content">
-                        <h3><img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google logo" class="company-logo"> Google</h3>
-                        <h4>Staff Software Engineer</h4>
-                        <p>Expanding the Jules product ecosystem and leading AI core infrastructure development.</p>
-                    </div>
-                </div>
+    <div class="presentation-container">
+        <!-- SLIDE 1: TITLE SLIDE -->
+        <section class="slide active">
+            <div class="google-logo-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google Logo" class="google-logo">
             </div>
-        </section>
-
-        <section id="education">
-            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
-            <p><strong>Saratov State University named after N.G.Chernyshevsky</strong></p>
-            <p>Master's, Mathematics and programming (2003 - 2008)</p>
-        </section>
-
-        <section id="licenses">
-            <h2><i class="fas fa-certificate"></i> Licenses & Certifications</h2>
-            <ul>
-                <li>Functional Programming Principles in Scala</li>
-                <li>Computer Networks</li>
-            </ul>
-        </section>
-
-        <section id="skills">
-            <h2><i class="fas fa-cogs"></i> Skills</h2>
-            <div id="skills-cloud"></div>
-        </section>
-
-        <section id="sports">
-            <h2><i class="fas fa-running"></i> Ultra Running and Sports</h2>
-            <p>
-                When I'm not coding, you can find me hitting the trails for an ultra run. I'm passionate about endurance sports and always looking for the next challenge.
-            </p>
-            <div class="runner-container">
-                <div class="runner"></div>
+            <div class="slide-content">
+                <h1>Meet Jules, Your Autonomous Coding Partner</h1>
+                <h2>The Future of Software Development is Here</h2>
+                <p>Oleg Aravin, Staff Software Engineer – Google Labs</p>
+                <div class="logo-placeholder">Jules Logo</div>
             </div>
+            <!-- SPEAKER NOTES:
+                - (Smile, energetic tone) Hello everyone! Salọ́n (Hello) Lagos! Thank you for the warm welcome.
+                - I’m Oleg, a software engineer at Google, and I’m thrilled to introduce you to Jules – Google’s new AI coding agent that might just change how you write code.
+                - Today, we’re going beyond autocomplete. We’ll see what it’s like to have an autonomous coding partner that can tackle those tedious coding tasks for you.
+                - (Optional joke:) I’ve been coding for 30 years, and trust me, I’ve been waiting for something like Jules since I was a kid hacking on Turbo Pascal. (laugh)
+                - Let’s dive in and see how AI is transforming our developer life.
+            -->
         </section>
 
-        <section id="contact">
-            <h2><i class="fas fa-envelope"></i> Contact Me</h2>
-            <form id="contact-form" action="mailto:oleg.aravin@example.com" method="post" enctype="text/plain">
-                <input type="text" name="name" placeholder="Your Name" required>
-                <input type="email" name="email" placeholder="Your Email" required>
-                <textarea name="message" placeholder="Your Message" required></textarea>
-                <button type="submit">Send</button>
-            </form>
+        <!-- SLIDE 2: MY CODING JOURNEY -->
+        <section class="slide">
+             <div class="google-logo-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google Logo" class="google-logo">
+            </div>
+            <div class="slide-content">
+                <h2>From Turbo Pascal to Jules – 30 Years of Coding</h2>
+                <ul>
+                    <li><strong>1995:</strong> First line of code at age 9 – Turbo Pascal. No syntax highlighting, no Stack Overflow.</li>
+                    <li><strong>2000s:</strong> Rise of modern IDEs – syntax highlighting, basic code completion.</li>
+                    <li><strong>Late 2010s:</strong> AI enters the scene – e.g. GitHub Copilot suggests code from natural language.</li>
+                    <li><strong>2025:</strong> The era of AI coding agents – services like Jules that autonomously handle entire tasks.</li>
+                </ul>
+                 <div class="logo-placeholder">Jules Logo</div>
+            </div>
+            <!-- SPEAKER NOTES:
+                - I wrote my first program 30 years ago in Turbo Pascal...
+            -->
         </section>
-    </main>
 
-    <footer>
-        <p>&copy; 2024 Oleg Aravin</p>
-    </footer>
+        <!-- SLIDE 3: MEET JULES -->
+        <section class="slide">
+             <div class="google-logo-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google Logo" class="google-logo">
+            </div>
+            <div class="slide-content">
+                <h2>Meet Jules – Google’s Autonomous Coding Agent</h2>
+                <ul>
+                    <li><strong>What is Jules?</strong> An AI-powered coding agent that works on your codebase in the background.</li>
+                    <li><strong>How it works:</strong> Connect Jules to your GitHub repo, describe a task, and Jules will handle the heavy lifting.</li>
+                    <li><strong>Key Features:</strong> Full project awareness, Plan & Approval, Autonomous execution, GitHub integration, Privacy-focused.</li>
+                </ul>
+                 <div class="logo-placeholder">Jules Logo</div>
+            </div>
+            <!-- SPEAKER NOTES:
+                - So, what exactly is Jules? Jules is Google’s autonomous coding agent...
+            -->
+        </section>
+
+        <!-- SLIDE 4: INTERACTIVE VS. AUTONOMOUS -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>Interactive Assistant vs. Autonomous Agent</h2>
+                <table>
+                    <tr>
+                        <th>IDE Copilots (e.g. GitHub Copilot, Cursor)</th>
+                        <th>Agents (e.g. Jules)</th>
+                    </tr>
+                    <tr>
+                        <td>Lives in your IDE, suggests code as you type.</td>
+                        <td>Lives in the cloud, works in the background on tasks.</td>
+                    </tr>
+                    <tr>
+                        <td>Interactive: You guide it step-by-step.</td>
+                        <td>Asynchronous: You delegate a whole task.</td>
+                    </tr>
+                    <tr>
+                        <td>Scope: usually one file or function at a time.</td>
+                        <td>Scope: can touch multiple files, entire project context.</td>
+                    </tr>
+                    <tr>
+                        <td>Output appears instantly in editor.</td>
+                        <td>Produces a Pull Request with all changes integrated.</td>
+                    </tr>
+                    <tr>
+                        <td>Developer is in full control at every keystroke.</td>
+                        <td>Developer supervises at high-level.</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SPEAKER NOTES:
+                - Let’s compare the typical AI coding helper most of us know versus an autonomous agent like Jules...
+            -->
+        </section>
+
+        <!-- SLIDE 5: JULES IN THE AI CODING LANDSCAPE -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>The New AI Coding Landscape – Where Does Jules Fit?</h2>
+                <table>
+                    <tr>
+                        <th>In-Editor Assistants</th>
+                        <th>AI-Native IDEs</th>
+                        <th>Asynchronous Agents</th>
+                    </tr>
+                    <tr>
+                        <td>Lives in your IDE, suggests code as you type.</td>
+                        <td>Lives in a modified IDE, offers AI-driven features.</td>
+                        <td>Lives in the cloud, works in the background on tasks.</td>
+                    </tr>
+                    <tr>
+                        <td>Interactive: Line-by-line help.</td>
+                        <td>Supervised: Real-time refactors.</td>
+                        <td>Delegated: Full tasks.</td>
+                    </tr>
+                    <tr>
+                        <td>Scope: one file or function at a time.</td>
+                        <td>Scope: enhanced in-editor, but mostly one project at a time.</td>
+                        <td>Scope: can touch multiple files, entire project context.</td>
+                    </tr>
+                    <tr>
+                        <td>Execution: Runs in your local editor.</td>
+                        <td>Execution: Runs in a forked, local editor.</td>
+                        <td>Execution: Runs in a remote VM (cloud-based).</td>
+                    </tr>
+                    <tr>
+                        <td>Output: Code snippets in your editor.</td>
+                        <td>Output: In-editor file changes.</td>
+                        <td>Output: A complete Pull Request.</td>
+                    </tr>
+                    <tr>
+                        <td>Key Focus: Real-time code suggestions.</td>
+                        <td>Key Focus: AI-first editing flow.</td>
+                        <td>Key Focus: Interactive planning & scalable execution.</td>
+                    </tr>
+                </table>
+            </div>
+            <!-- SPEAKER NOTES:
+                - I want to position Jules among the tools you might already use...
+            -->
+        </section>
+
+        <!-- SLIDE 5.1: WHAT SETS JULES APART -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>What Makes Jules Unique?</h2>
+                <ul>
+                    <li><strong>Always-On (Cloud-Based):</strong> Jules runs continuously on Google’s cloud infrastructure.</li>
+                    <li><strong>Built for Scale & Autonomy:</strong> Jules is designed to handle long-running, complex tasks and even multiple tasks in parallel.</li>
+                    <li><strong>Novel Agent Workflows:</strong> Jules uses unique agent techniques that most others don’t.</li>
+                </ul>
+            </div>
+            <!-- SPEAKER NOTES:
+                - So, what specifically makes Jules stand out from other “autonomous” coding agents?
+            -->
+        </section>
+
+        <!-- SLIDE 6: DEMO INTRO -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>Live Demo: Let’s Put Jules to Work!</h2>
+                <h3>Task: Add “Dark Mode” to a Web App</h3>
+                <ul>
+                    <li><strong>The Project:</strong> “DevBlog” – a simple personal blog web app (Python/Flask).</li>
+                    <li><strong>The Missing Feature:</strong> Dark Mode!</li>
+                    <li><strong>The Plan:</strong> Assign this task to Jules.</li>
+                </ul>
+            </div>
+            <!-- SPEAKER NOTES:
+                - For our demo, I’ve prepared a small “pet project” app...
+            -->
+        </section>
+
+        <!-- SLIDE 7: DEMO STEP 1 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>Demo Step 1: Create GitHub Issue for Jules</h2>
+                <p>We open a new GitHub Issue in the project repository:</p>
+                <ul>
+                    <li><strong>Title:</strong> “Feat: Add Dark Mode support to site”</li>
+                    <li><strong>Description:</strong> “Implement a Dark Mode toggle...”</li>
+                    <li>Assign the issue to Jules.</li>
+                </ul>
+            </div>
+            <!-- SPEAKER NOTES:
+                - To kick this off, I’m going to create a GitHub Issue...
+            -->
+        </section>
+
+        <!-- SLIDE 8: DEMO STEP 2 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>Demo Step 2: Jules Plans the Changes</h2>
+                <p>Jules responds with a plan:</p>
+                <ol>
+                    <li>Add a dark mode toggle button in the site’s navigation bar.</li>
+                    <li>Create a new dark.css stylesheet.</li>
+                    <li>Modify base.html to load dark.css when dark mode is active.</li>
+                    <li>Add a small JavaScript snippet to toggle a dark-mode CSS class.</li>
+                    <li>Remember the user’s theme preference.</li>
+                    <li>Update or add a test.</li>
+                </ol>
+            </div>
+            <!-- SPEAKER NOTES:
+                - And here we go – Jules has come back with a plan of action...
+            -->
+        </section>
+
+        <!-- SLIDE 9: DEMO STEP 3 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>Demo Step 3: Jules Coding… (Time for Coffee ☕️)</h2>
+                <p>Jules is now busy coding. Here’s what’s happening:</p>
+                <ul>
+                    <li>Cloned the repo into a secure VM.</li>
+                    <li>Compiling/running the project and executing tests.</li>
+                    <li>If something doesn’t work, Jules can adjust its code and retry.</li>
+                </ul>
+            </div>
+            <!-- SPEAKER NOTES:
+                - Now Jules has a green light, and it’s off to the races!...
+            -->
+        </section>
+
+        <!-- SLIDE 10: DEMO STEP 4 -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>Demo Step 4: Review Jules’ Pull Request</h2>
+                <p>Jules has finished! It opened a PR with the changes:</p>
+                <ul>
+                    <li><strong>Files changed:</strong> templates/base.html, static/css/dark.css, static/js/theme-toggle.js, tests/test_theme_toggle.py.</li>
+                    <li><strong>PR Description:</strong> Jules provides a summary of what it did.</li>
+                    <li><strong>Checks:</strong> All CI checks and tests are green.</li>
+                </ul>
+            </div>
+            <!-- SPEAKER NOTES:
+                - Moment of truth – Jules has delivered a pull request...
+            -->
+        </section>
+
+        <!-- SLIDE 11: JULES NOW & NEXT -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>Jules’ Capabilities (and What’s Coming)</h2>
+                <ul>
+                    <li>Bug Fixes & Proactive Suggestions</li>
+                    <li>Test Generation & Code Quality</li>
+                    <li>Deep GitHub Integration</li>
+                    <li>Multi-Repo & Workspace Support</li>
+                    <li>Flexible Autonomy Modes</li>
+                    <li>Broader Integrations & MPC</li>
+                </ul>
+            </div>
+            <!-- SPEAKER NOTES:
+                - Beyond the dark-mode demo you saw, you might be wondering: what else can Jules do today...
+            -->
+        </section>
+
+        <!-- SLIDE 12: THE FUTURE OF SOFTWARE DEVELOPMENT -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>The New Developer Workflow – AI Takes the Tasks, You Take the Lead</h2>
+                <ul>
+                    <li>AI is not here to replace developers – it’s here to empower us.</li>
+                    <li>No more “grunt work” burnout.</li>
+                    <li>Broader participation in coding.</li>
+                    <li>New skills for developers.</li>
+                    <li>Collaborative Future.</li>
+                </ul>
+            </div>
+            <!-- SPEAKER NOTES:
+                - So what does all this mean for us, the developers, in the coming years?...
+            -->
+        </section>
+
+        <!-- SLIDE 13: GETTING STARTED WITH JULES -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>Try Jules Today – Your New Coding Partner</h2>
+                <ul>
+                    <li><strong>Public GA (Free):</strong> Jules is in GA, available now.</li>
+                    <li><strong>Sign Up & Integrate:</strong> Go to jules.google.com and sign in with your GitHub account.</li>
+                    <li><strong>How to Use:</strong> Use the Jules web interface, create a GitHub Issue, or use Slack (in the future).</li>
+                    <li><strong>Supported Languages:</strong> Python, JavaScript/TypeScript, Go, Java, and Rust.</li>
+                </ul>
+            </div>
+            <!-- SPEAKER NOTES:
+                - If you’re excited and curious to try Jules, the good news is you can go home and use it TODAY...
+            -->
+        </section>
+
+        <!-- SLIDE 14: THANK YOU & Q/A -->
+        <section class="slide">
+            <div class="slide-content">
+                <h2>Thank You – Happy Coding with Jules!</h2>
+                <ul>
+                    <li><strong>Try Jules:</strong> jules.google.com</li>
+                    <li><strong>Discord:</strong> https://discord.gg/googlelabs</li>
+                </ul>
+            </div>
+            <!-- SPEAKER NOTES:
+                - Thank you all so much for listening!...
+            -->
+        </section>
+    </div>
 
     <script src="script.js"></script>
 </body>
