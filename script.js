@@ -1,32 +1,35 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const skills = [
-        "Software Infrastructure", "Artificial Intelligence (AI)", "Java", "Scala", "Spring",
-        "Continuous Integration", "Continuous Delivery", "Agile", "Scrum", "Kanban",
-        "Cloud Computing", "AWS", "Neural Networks"
-    ];
+    const slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
 
-    const skillsCloud = document.getElementById('skills-cloud');
-
-    skills.forEach(skill => {
-        const skillElement = document.createElement('div');
-        skillElement.classList.add('skill-item');
-        skillElement.textContent = skill;
-        skillElement.style.fontSize = `${Math.random() * 1.5 + 0.8}em`;
-        skillsCloud.appendChild(skillElement);
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('active', i === index);
         });
-    }, {
-        threshold: 0.1
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+            nextSlide();
+        } else if (event.key === 'ArrowLeft') {
+            prevSlide();
+        } else if (event.key === 's') {
+            const speakerNotes = slides[currentSlide].querySelector('.speaker-notes');
+            if (speakerNotes) {
+                speakerNotes.style.display = speakerNotes.style.display === 'none' || speakerNotes.style.display === '' ? 'block' : 'none';
+            }
+        }
     });
 
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
-        observer.observe(section);
-    });
+    showSlide(currentSlide);
 });
