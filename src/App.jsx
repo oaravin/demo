@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import './App.css'
 import { getActivities } from './strava-api';
 import Dashboard from './Dashboard';
 
 function App() {
+  const { t, i18n } = useTranslation();
   const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(true);
   const [accessToken, setAccessToken] = useState(null);
@@ -36,18 +38,28 @@ function App() {
   };
 
   if (loading) {
-    return <div>Loading...</div>;
+    return <div>{t('loading')}</div>;
   }
+
+  const changeLanguage = (lng) => {
+    i18n.changeLanguage(lng);
+  };
 
   return (
     <>
-      <h1>Running Profile</h1>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <h1>{t('running_profile')}</h1>
+        <select onChange={(e) => changeLanguage(e.target.value)} defaultValue={i18n.language}>
+          <option value="en">English</option>
+          <option value="eo">Esperanto</option>
+        </select>
+      </div>
       {accessToken ? (
         <div>
           <Dashboard activities={activities} />
           {activities.length > 0 ? (
             <>
-              <h2>Your Activities</h2>
+              <h2>{t('your_activities')}</h2>
               <ul>
                 {activities.map((activity) => (
                   <li key={activity.id}>{activity.name} - {(activity.distance / 1000).toFixed(2)} km</li>
@@ -55,11 +67,11 @@ function App() {
               </ul>
             </>
           ) : (
-            <p>No activities found. Sync your Strava to see your stats!</p>
+            <p>{t('no_activities_found')}</p>
           )}
         </div>
       ) : (
-        <button onClick={handleLogin}>Connect with Strava</button>
+        <button onClick={handleLogin}>{t('connect_with_strava')}</button>
       )}
     </>
   )

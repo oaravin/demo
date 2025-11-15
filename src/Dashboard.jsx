@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { getCityName } from './geocoding-api';
 
 const Dashboard = ({ activities }) => {
+    const { t } = useTranslation();
     const [cityStats, setCityStats] = useState([]);
 
     useEffect(() => {
@@ -27,10 +29,10 @@ const Dashboard = ({ activities }) => {
 
     return (
         <div>
-            <h2>Most Popular Cities</h2>
+            <h2>{t('most_popular_cities')}</h2>
             <ul>
                 {cityStats.map(([city, count]) => (
-                    <li key={city}>{city}: {count} runs</li>
+                    <li key={city}>{city}: {count} {t('runs')}</li>
                 ))}
             </ul>
         </div>

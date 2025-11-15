@@ -1,0 +1,11 @@
+{
+  "translation": {
+    "running_profile": "Running Profile",
+    "connect_with_strava": "Connect with Strava",
+    "your_activities": "Your Activities",
+    "no_activities_found": "No activities found. Sync your Strava to see your stats!",
+    "most_popular_cities": "Most Popular Cities",
+    "runs": "runs",
+    "loading": "Loading..."
+  }
+}
