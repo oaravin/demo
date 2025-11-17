@@ -144,3 +144,43 @@ footer {
     font-size: 0.9rem;
     color: #777;
 }
+
+/* Dark Mode Styles */
+body.dark-mode {
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --background-color: #222;
+    --text-color: #eee;
+}
+
+body.dark-mode header {
+    background: #333;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+body.dark-mode .nav-links a {
+    color: #eee;
+}
+
+body.dark-mode section {
+    border-bottom: 1px solid #444;
+}
+
+body.dark-mode th {
+    background-color: #444;
+}
+
+body.dark-mode footer {
+    background: #333;
+}
+
+body.dark-mode .footer-links a {
+    color: #eee;
+}
+
+#dark-mode-toggle {
+    cursor: pointer;
+    border: 1px solid var(--secondary-color);
+    background-color: transparent;
+    color: var(--secondary-color);
+}
