@@ -144,3 +144,15 @@ footer {
     font-size: 0.9rem;
     color: #777;
 }
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#language-selector {
+    padding: 0.5rem;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
