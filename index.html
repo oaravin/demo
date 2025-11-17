@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jules - Your Autonomous Coding Partner</title>
+    <title data-i18n="title">Jules - Your Autonomous Coding Partner</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -11,159 +11,165 @@
     <header>
         <nav>
             <div class="nav-links">
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#features">Features</a>
-                <a href="#demo">Demo</a>
-                <a href="#get-started">Get Started</a>
+                <a href="#home" data-i18n="nav_home">Home</a>
+                <a href="#about" data-i18n="nav_about">About</a>
+                <a href="#features" data-i18n="nav_features">Features</a>
+                <a href="#demo" data-i18n="nav_demo">Demo</a>
+                <a href="#get-started" data-i18n="nav_get_started">Get Started</a>
             </div>
-            <a href="https://jules.google.com" class="nav-button">Try Jules Today</a>
+            <div class="language-selector">
+                <select id="language-switcher">
+                    <option value="en">English</option>
+                    <option value="eo">Esperanto</option>
+                </select>
+            </div>
+            <a href="https://jules.google.com" class="nav-button" data-i18n="nav_try_jules">Try Jules Today</a>
         </nav>
     </header>
 
     <main>
         <section id="home" class="hero">
-            <h1>Meet Jules, Your Autonomous Coding Partner</h1>
-            <h2>The Future of Software Development is Here.</h2>
+            <h1 data-i18n="hero_h1">Meet Jules, Your Autonomous Coding Partner</h1>
+            <h2 data-i18n="hero_h2">The Future of Software Development is Here.</h2>
             <div class="logos">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google Logo" class="google-logo">
             </div>
         </section>
 
         <section id="about">
-            <h2>From Turbo Pascal to Jules – 30 Years of Coding</h2>
+            <h2 data-i18n="about_h2">From Turbo Pascal to Jules – 30 Years of Coding</h2>
             <div class="timeline">
                 <div class="timeline-item">
-                    <p><strong>1995:</strong> First line of code. No Stack Overflow, just a cranky compiler.</p>
+                    <p><strong data-i18n="about_1995_strong">1995:</strong> <span data-i18n="about_1995_text">First line of code. No Stack Overflow, just a cranky compiler.</span></p>
                 </div>
                 <div class="timeline-item">
-                    <p><strong>2000s:</strong> Rise of modern IDEs. Syntax highlighting felt like magic.</p>
+                    <p><strong data-i18n="about_2000s_strong">2000s:</strong> <span data-i18n="about_2000s_text">Rise of modern IDEs. Syntax highlighting felt like magic.</span></p>
                 </div>
                 <div class="timeline-item">
-                    <p><strong>Late 2010s:</strong> AI pair programmers arrive, suggesting code line-by-line.</p>
+                    <p><strong data-i18n="about_late_2010s_strong">Late 2010s:</strong> <span data-i18n="about_late_2010s_text">AI pair programmers arrive, suggesting code line-by-line.</span></p>
                 </div>
                 <div class="timeline-item">
-                    <p><strong>2025:</strong> The era of AI agents. Autonomously handling entire tasks for a 10x productivity boost.</p>
+                    <p><strong data-i18n="about_2025_strong">2025:</strong> <span data-i18n="about_2025_text">The era of AI agents. Autonomously handling entire tasks for a 10x productivity boost.</span></p>
                 </div>
             </div>
         </section>
 
         <section id="features">
-            <h2>Meet Jules: Google’s Autonomous Coding Agent</h2>
-            <p>Jules is an AI-powered coding agent that works on your codebase in the background. It's not a code completion sidekick, but an autonomous teammate that reads your code, understands your intent, and gets to work.</p>
-            <h3>How It Works</h3>
+            <h2 data-i18n="features_h2">Meet Jules: Google’s Autonomous Coding Agent</h2>
+            <p data-i18n="features_p">Jules is an AI-powered coding agent that works on your codebase in the background. It's not a code completion sidekick, but an autonomous teammate that reads your code, understands your intent, and gets to work.</p>
+            <h3 data-i18n="features_how_it_works_h3">How It Works</h3>
             <div class="how-it-works">
                 <div class="step">
-                    <h4>Connect</h4>
-                    <p>Link Jules to your GitHub repository.</p>
+                    <h4 data-i18n="features_connect_h4">Connect</h4>
+                    <p data-i18n="features_connect_p">Link Jules to your GitHub repository.</p>
                 </div>
                 <div class="step">
-                    <h4>Describe</h4>
-                    <p>Assign a task in natural language, like “fix this bug” or “add dark mode.”</p>
+                    <h4 data-i18n="features_describe_h4">Describe</h4>
+                    <p data-i18n="features_describe_p">Assign a task in natural language, like “fix this bug” or “add dark mode.”</p>
                 </div>
                 <div class="step">
-                    <h4>Execute</h4>
-                    <p>Jules spins up a cloud VM, codes, runs tests, and iterates autonomously.</p>
+                    <h4 data-i18n="features_execute_h4">Execute</h4>
+                    <p data-i18n="features_execute_p">Jules spins up a cloud VM, codes, runs tests, and iterates autonomously.</p>
                 </div>
                 <div class="step">
-                    <h4>Deliver</h4>
-                    <p>Jules opens a completed Pull Request for you to review and merge.</p>
+                    <h4 data-i18n="features_deliver_h4">Deliver</h4>
+                    <p data-i18n="features_deliver_p">Jules opens a completed Pull Request for you to review and merge.</p>
                 </div>
             </div>
-            <h3>Key Features</h3>
+            <h3 data-i18n="features_key_features_h3">Key Features</h3>
             <div class="key-features">
                 <div class="feature">
-                    <h4>Full Project Awareness</h4>
-                    <p>Considers your entire repo context.</p>
+                    <h4 data-i18n="features_full_project_awareness_h4">Full Project Awareness</h4>
+                    <p data-i18n="features_full_project_awareness_p">Considers your entire repo context.</p>
                 </div>
                 <div class="feature">
-                    <h4>Plan & Approve</h4>
-                    <p>Drafts a plan and asks for your OK before coding.</p>
+                    <h4 data-i18n="features_plan_approve_h4">Plan & Approve</h4>
+                    <p data-i18n="features_plan_approve_p">Drafts a plan and asks for your OK before coding.</p>
                 </div>
                 <div class="feature">
-                    <h4>GitHub Integration</h4>
-                    <p>Assign issues to "Jules" like a team member.</p>
+                    <h4 data-i18n="features_github_integration_h4">GitHub Integration</h4>
+                    <p data-i18n="features_github_integration_p">Assign issues to "Jules" like a team member.</p>
                 </div>
                 <div class="feature">
-                    <h4>Privacy-Focused</h4>
-                    <p>Runs in an isolated sandbox; your code is not used for training.</p>
+                    <h4 data-i18n="features_privacy_focused_h4">Privacy-Focused</h4>
+                    <p data-i18n="features_privacy_focused_p">Runs in an isolated sandbox; your code is not used for training.</p>
                 </div>
             </div>
         </section>
 
         <section id="difference">
-            <h2>Interactive Assistant vs. Autonomous Agent</h2>
+            <h2 data-i18n="difference_h2">Interactive Assistant vs. Autonomous Agent</h2>
             <table>
                 <thead>
                     <tr>
-                        <th>👩‍💻 IDE Copilots (e.g. GitHub Copilot)</th>
-                        <th>🤖 Autonomous Agents (Jules)</th>
+                        <th data-i18n="difference_th_ide_copilots">👩‍💻 IDE Copilots (e.g. GitHub Copilot)</th>
+                        <th data-i18n="difference_th_autonomous_agents">🤖 Autonomous Agents (Jules)</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td>Lives in your IDE, suggests code as you type.</td>
-                        <td>Lives in the cloud, works on tasks in the background.</td>
+                        <td data-i18n="difference_td_1_1">Lives in your IDE, suggests code as you type.</td>
+                        <td data-i18n="difference_td_1_2">Lives in the cloud, works on tasks in the background.</td>
                     </tr>
                     <tr>
-                        <td>Interactive: You guide it step-by-step.</td>
-                        <td>Asynchronous: You delegate a whole task.</td>
+                        <td data-i18n="difference_td_2_1">Interactive: You guide it step-by-step.</td>
+                        <td data-i18n="difference_td_2_2">Asynchronous: You delegate a whole task.</td>
                     </tr>
                     <tr>
-                        <td>Scope: Usually a single file or function.</td>
-                        <td>Scope: Entire project context, can modify multiple files.</td>
+                        <td data-i18n="difference_td_3_1">Scope: Usually a single file or function.</td>
+                        <td data-i18n="difference_td_3_2">Scope: Entire project context, can modify multiple files.</td>
                     </tr>
                     <tr>
-                        <td>Output: Code snippets in your editor.</td>
-                        <td>Output: A complete Pull Request.</td>
+                        <td data-i18n="difference_td_4_1">Output: Code snippets in your editor.</td>
+                        <td data-i18n="difference_td_4_2">Output: A complete Pull Request.</td>
                     </tr>
                     <tr>
-                        <td>Role: You're in the driver's seat.</td>
-                        <td>Role: You supervise.</td>
+                        <td data-i18n="difference_td_5_1">Role: You're in the driver's seat.</td>
+                        <td data-i18n="difference_td_5_2">Role: You supervise.</td>
                     </tr>
                 </tbody>
             </table>
         </section>
 
         <section id="demo">
-            <h2>Live Demo: Adding "Dark Mode" to a Web App</h2>
-            <p>See how Jules takes a simple request from a GitHub issue, creates a plan, writes the code, and delivers a complete Pull Request—all in minutes.</p>
+            <h2 data-i18n="demo_h2">Live Demo: Adding "Dark Mode" to a Web App</h2>
+            <p data-i18n="demo_p">See how Jules takes a simple request from a GitHub issue, creates a plan, writes the code, and delivers a complete Pull Request—all in minutes.</p>
         </section>
 
         <section id="capabilities">
-            <h2>What Jules Can Do Today (and What's Coming)</h2>
+            <h2 data-i18n="capabilities_h2">What Jules Can Do Today (and What's Coming)</h2>
             <div class="capabilities-grid">
                 <div class="capability">
-                    <h4>Bug Fixes</h4>
-                    <p>Diagnose and patch bugs from a simple description.</p>
+                    <h4 data-i18n="capabilities_bug_fixes_h4">Bug Fixes</h4>
+                    <p data-i18n="capabilities_bug_fixes_p">Diagnose and patch bugs from a simple description.</p>
                 </div>
                 <div class="capability">
-                    <h4>Test Generation</h4>
-                    <p>Write unit and integration tests to increase code coverage.</p>
+                    <h4 data-i18n="capabilities_test_generation_h4">Test Generation</h4>
+                    <p data-i18n="capabilities_test_generation_p">Write unit and integration tests to increase code coverage.</p>
                 </div>
                 <div class="capability">
-                    <h4>Deep GitHub Integration</h4>
-                    <p>Assign tasks via GitHub Issues and get a PR back.</p>
+                    <h4 data-i18n="capabilities_deep_github_integration_h4">Deep GitHub Integration</h4>
+                    <p data-i18n="capabilities_deep_github_integration_p">Assign tasks via GitHub Issues and get a PR back.</p>
                 </div>
                 <div class="capability">
-                    <h4>Multi-Language Support</h4>
-                    <p>Works great with Python, JavaScript/TypeScript, Go, Java, Rust, and more.</p>
+                    <h4 data-i18n="capabilities_multi_language_support_h4">Multi-Language Support</h4>
+                    <p data-i18n="capabilities_multi_language_support_p">Works great with Python, JavaScript/TypeScript, Go, Java, Rust, and more.</p>
                 </div>
                 <div class="capability coming-soon">
-                    <h4>Coming Soon</h4>
-                    <p>Proactive suggestions, multi-repo support, and deeper integrations with tools like Slack and Jira.</p>
+                    <h4 data-i18n="capabilities_coming_soon_h4">Coming Soon</h4>
+                    <p data-i18n="capabilities_coming_soon_p">Proactive suggestions, multi-repo support, and deeper integrations with tools like Slack and Jira.</p>
                 </div>
             </div>
         </section>
 
         <section id="get-started">
-            <h1>Try Jules Today – Your New Coding Partner</h1>
-            <p>Jules is now in Public GA and free to start. No waitlist.</p>
-            <a href="https://jules.google.com" class="cta-button">Sign Up with GitHub</a>
+            <h1 data-i18n="get_started_h1">Try Jules Today – Your New Coding Partner</h1>
+            <p data-i18n="get_started_p">Jules is now in Public GA and free to start. No waitlist.</p>
+            <a href="https://jules.google.com" class="cta-button" data-i18n="get_started_cta_button">Sign Up with GitHub</a>
             <ul>
-                <li>Sign up at and connect your GitHub account.</li>
-                <li>Assign tasks via our web UI or directly within GitHub issues.</li>
-                <li>Get 15 free tasks per day to experiment and boost your productivity.</li>
+                <li data-i18n="get_started_li_1">Sign up at and connect your GitHub account.</li>
+                <li data-i18n="get_started_li_2">Assign tasks via our web UI or directly within GitHub issues.</li>
+                <li data-i18n="get_started_li_3">Get 15 free tasks per day to experiment and boost your productivity.</li>
             </ul>
         </section>
     </main>
@@ -172,16 +178,16 @@
         <div class="footer-content">
             <div class="footer-logo">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Google Logo">
-                <p>"Happy Coding with Jules!"</p>
+                <p data-i18n="footer_happy_coding">"Happy Coding with Jules!"</p>
             </div>
             <div class="footer-links">
-                <h4>Links</h4>
-                <a href="https://jules.google.com">Main Site</a>
-                <a href="https://discord.gg/googlelabs">Community</a>
-                <a href="#">LinkedIn</a>
+                <h4 data-i18n="footer_links_h4">Links</h4>
+                <a href="https://jules.google.com" data-i18n="footer_main_site">Main Site</a>
+                <a href="https://discord.gg/googlelabs" data-i18n="footer_community">Community</a>
+                <a href="#" data-i18n="footer_linkedin">LinkedIn</a>
             </div>
         </div>
-        <p class="copyright">© 2025 Google LLC.</p>
+        <p class="copyright" data-i18n="footer_copyright">© 2025 Google LLC.</p>
     </footer>
 
     <script src="script.js"></script>
