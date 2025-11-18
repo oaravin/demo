@@ -7,6 +7,13 @@
     --body-font: 'Roboto', sans-serif;
 }
 
+body.dark-mode {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --background-color: #333;
+    --text-color: #FFFFFF;
+}
+
 body {
     font-family: var(--body-font);
     line-height: 1.6;
@@ -19,7 +26,7 @@ body {
 header {
     position: sticky;
     top: 0;
-    background: #fff;
+    background: var(--background-color);
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     z-index: 1000;
 }
@@ -99,7 +106,7 @@ th, td {
 }
 
 th {
-    background-color: #f9f9f9;
+    background-color: var(--background-color);
 }
 
 .cta-button {
@@ -114,7 +121,7 @@ th {
 }
 
 footer {
-    background: #f9f9f9;
+    background: var(--background-color);
     padding: 2rem;
     text-align: center;
 }
@@ -142,5 +149,14 @@ footer {
 .copyright {
     margin-top: 2rem;
     font-size: 0.9rem;
-    color: #777;
+    color: var(--text-color);
+}
+
+#darkModeToggle {
+    background: none;
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 5px;
 }
