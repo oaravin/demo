@@ -13,4 +13,27 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    const languageSelector = document.getElementById('language-selector');
+
+    const updateText = (lang) => {
+        fetch(`locales/${lang}.json`)
+            .then(response => response.json())
+            .then(data => {
+                document.querySelectorAll('[data-i18n]').forEach(element => {
+                    const key = element.getAttribute('data-i18n');
+                    if (data[key]) {
+                        element.innerHTML = data[key];
+                    }
+                });
+            });
+    };
+
+    languageSelector.addEventListener('change', (event) => {
+        const selectedLanguage = event.target.value;
+        updateText(selectedLanguage);
+    });
+
+    // Set default language
+    updateText('en');
 });
