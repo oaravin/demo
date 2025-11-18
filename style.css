@@ -5,6 +5,23 @@
     --text-color: #333;
     --heading-font: 'Inter', sans-serif;
     --body-font: 'Roboto', sans-serif;
+    --header-bg: #fff;
+    --table-header-bg: #f9f9f9;
+    --footer-bg: #f9f9f9;
+    --border-color: #eee;
+    --link-color: #333;
+}
+
+body.dark-mode {
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --background-color: #1a1a1a;
+    --text-color: #f1f1f1;
+    --header-bg: #222;
+    --footer-bg: #222;
+    --table-header-bg: #2c3e50;
+    --border-color: #444;
+    --link-color: #f1f1f1;
 }
 
 body {
@@ -14,14 +31,16 @@ body {
     padding: 0;
     background: var(--background-color);
     color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 header {
     position: sticky;
     top: 0;
-    background: #fff;
+    background: var(--header-bg);
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     z-index: 1000;
+    transition: background-color 0.3s ease;
 }
 
 nav {
@@ -36,7 +55,7 @@ nav {
 .nav-links a {
     margin: 0 1rem;
     text-decoration: none;
-    color: var(--text-color);
+    color: var(--link-color);
     font-weight: 700;
 }
 
@@ -49,6 +68,18 @@ nav {
     font-weight: 700;
 }
 
+#dark-mode-toggle {
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: var(--body-font);
+    font-weight: 700;
+    margin-left: 1rem;
+}
+
 main {
     padding: 2rem;
     margin: 0 auto;
@@ -57,7 +88,7 @@ main {
 
 section {
     padding: 4rem 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .hero {
@@ -93,13 +124,13 @@ table {
 }
 
 th, td {
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     padding: 1rem;
     text-align: left;
 }
 
 th {
-    background-color: #f9f9f9;
+    background-color: var(--table-header-bg);
 }
 
 .cta-button {
@@ -114,9 +145,10 @@ th {
 }
 
 footer {
-    background: #f9f9f9;
+    background: var(--footer-bg);
     padding: 2rem;
     text-align: center;
+    transition: background-color 0.3s ease;
 }
 
 .footer-content {
@@ -136,7 +168,7 @@ footer {
     display: block;
     margin: 0.5rem 0;
     text-decoration: none;
-    color: var(--text-color);
+    color: var(--link-color);
 }
 
 .copyright {
