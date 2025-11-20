@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+function initSmoothScrolling() {
     // Smooth scrolling for navigation links
     document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -13,4 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-});
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { initSmoothScrolling };
+} else {
+    document.addEventListener('DOMContentLoaded', initSmoothScrolling);
+}
