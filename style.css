@@ -2,9 +2,24 @@
     --primary-color: #2c3e50;
     --secondary-color: #3498db;
     --background-color: #FFFFFF;
+    --surface-color: #fff;
+    --surface-alt-color: #f9f9f9;
     --text-color: #333;
+    --text-muted: #777;
+    --border-color: #eee;
     --heading-font: 'Inter', sans-serif;
     --body-font: 'Roboto', sans-serif;
+}
+
+body.dark-mode {
+    --primary-color: #ecf0f1;
+    --secondary-color: #3498db;
+    --background-color: #121212;
+    --surface-color: #1e1e1e;
+    --surface-alt-color: #252525;
+    --text-color: #e0e0e0;
+    --text-muted: #aaa;
+    --border-color: #333;
 }
 
 body {
@@ -14,12 +29,13 @@ body {
     padding: 0;
     background: var(--background-color);
     color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
 }
 
 header {
     position: sticky;
     top: 0;
-    background: #fff;
+    background: var(--surface-color);
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     z-index: 1000;
 }
@@ -49,6 +65,12 @@ nav {
     font-weight: 700;
 }
 
+#theme-toggle {
+    cursor: pointer;
+    border: none;
+    margin-left: 1rem;
+}
+
 main {
     padding: 2rem;
     margin: 0 auto;
@@ -57,7 +79,7 @@ main {
 
 section {
     padding: 4rem 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .hero {
@@ -93,13 +115,13 @@ table {
 }
 
 th, td {
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     padding: 1rem;
     text-align: left;
 }
 
 th {
-    background-color: #f9f9f9;
+    background-color: var(--surface-alt-color);
 }
 
 .cta-button {
@@ -114,7 +136,7 @@ th {
 }
 
 footer {
-    background: #f9f9f9;
+    background: var(--surface-alt-color);
     padding: 2rem;
     text-align: center;
 }
@@ -142,5 +164,5 @@ footer {
 .copyright {
     margin-top: 2rem;
     font-size: 0.9rem;
-    color: #777;
+    color: var(--text-muted);
 }
