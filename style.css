@@ -1,6 +1,7 @@
 :root {
-    --primary-color: #2c3e50;
-    --secondary-color: #3498db;
+    --primary-color: #0072CE; /* Uzbekistan Flag Blue */
+    --secondary-color: #43B02A; /* Uzbekistan Flag Green */
+    --accent-color: #DA291C; /* Uzbekistan Flag Red */
     --background-color: #FFFFFF;
     --text-color: #333;
     --heading-font: 'Inter', sans-serif;
@@ -12,7 +13,8 @@ body {
     line-height: 1.6;
     margin: 0;
     padding: 0;
-    background: var(--background-color);
+    background-color: var(--background-color);
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PHJlY3Qgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZmFmYWZhIi8+PHJlY3QgeD0iMTAiIHdpZHRoPSIxMCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2Y1ZjVmNSIvPjxyZWN0IHk9IjEwIiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIGZpbGw9IiNmNWY1ZjUiLz48L3N2Zz4=");
     color: var(--text-color);
 }
 
@@ -20,7 +22,7 @@ header {
     position: sticky;
     top: 0;
     background: #fff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px rgba(0, 114, 206, 0.1);
     z-index: 1000;
 }
 
@@ -41,7 +43,7 @@ nav {
 }
 
 .nav-button {
-    background-color: var(--secondary-color);
+    background-color: var(--primary-color);
     color: #fff;
     padding: 0.5rem 1rem;
     border-radius: 5px;
@@ -57,7 +59,7 @@ main {
 
 section {
     padding: 4rem 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 2px solid var(--accent-color);
 }
 
 .hero {
@@ -99,11 +101,12 @@ th, td {
 }
 
 th {
-    background-color: #f9f9f9;
+    background-color: var(--secondary-color);
+    color: #fff;
 }
 
 .cta-button {
-    background-color: var(--secondary-color);
+    background-color: var(--primary-color);
     color: #fff;
     padding: 1rem 2rem;
     border-radius: 5px;
@@ -114,7 +117,8 @@ th {
 }
 
 footer {
-    background: #f9f9f9;
+    background: var(--primary-color);
+    color: #fff;
     padding: 2rem;
     text-align: center;
 }
@@ -136,7 +140,7 @@ footer {
     display: block;
     margin: 0.5rem 0;
     text-decoration: none;
-    color: var(--text-color);
+    color: #fff;
 }
 
 .copyright {
