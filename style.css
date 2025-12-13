@@ -2,9 +2,25 @@
     --primary-color: #2c3e50;
     --secondary-color: #3498db;
     --background-color: #FFFFFF;
+    --surface-color: #FFFFFF;
+    --surface-alt-color: #f9f9f9;
     --text-color: #333;
+    --text-muted: #777;
+    --border-color: #eee;
+    --table-border-color: #ddd;
     --heading-font: 'Inter', sans-serif;
     --body-font: 'Roboto', sans-serif;
+}
+
+body.dark-mode {
+    --primary-color: #ecf0f1;
+    --background-color: #121212;
+    --surface-color: #1e1e1e;
+    --surface-alt-color: #252525;
+    --text-color: #e0e0e0;
+    --text-muted: #aaa;
+    --border-color: #333;
+    --table-border-color: #444;
 }
 
 body {
@@ -14,14 +30,16 @@ body {
     padding: 0;
     background: var(--background-color);
     color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
 }
 
 header {
     position: sticky;
     top: 0;
-    background: #fff;
+    background: var(--surface-color);
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     z-index: 1000;
+    transition: background-color 0.3s;
 }
 
 nav {
@@ -33,11 +51,34 @@ nav {
     margin: 0 auto;
 }
 
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+
 .nav-links a {
     margin: 0 1rem;
     text-decoration: none;
     color: var(--text-color);
     font-weight: 700;
+}
+
+#theme-toggle {
+    background: none;
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--body-font);
+    font-size: 0.9rem;
+    margin-right: 1rem;
+    transition: all 0.3s;
+}
+
+#theme-toggle:hover {
+    background: var(--text-color);
+    color: var(--background-color);
 }
 
 .nav-button {
@@ -57,7 +98,7 @@ main {
 
 section {
     padding: 4rem 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--border-color);
 }
 
 .hero {
@@ -93,13 +134,13 @@ table {
 }
 
 th, td {
-    border: 1px solid #ddd;
+    border: 1px solid var(--table-border-color);
     padding: 1rem;
     text-align: left;
 }
 
 th {
-    background-color: #f9f9f9;
+    background-color: var(--surface-alt-color);
 }
 
 .cta-button {
@@ -114,9 +155,10 @@ th {
 }
 
 footer {
-    background: #f9f9f9;
+    background: var(--surface-alt-color);
     padding: 2rem;
     text-align: center;
+    transition: background-color 0.3s;
 }
 
 .footer-content {
@@ -142,5 +184,5 @@ footer {
 .copyright {
     margin-top: 2rem;
     font-size: 0.9rem;
-    color: #777;
+    color: var(--text-muted);
 }
