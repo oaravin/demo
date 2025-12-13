@@ -72,9 +72,12 @@ section {
     margin: 2rem 0;
 }
 
-.google-logo,
-.pyramid-logo {
+.google-logo {
     height: 50px;
+}
+
+.pyramid-logo {
+    height: 80px;
 }
 
 .timeline, .how-it-works, .key-features, .capabilities-grid {
