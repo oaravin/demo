@@ -29,10 +29,10 @@
                         <strong>Permission Error:</strong> The current access token lacks permission to read activities. Please provide your Client ID to reconnect with the correct scope.
                     </div>
                     <form id="auth-form">
-                        <div class="form-group">
-                            <label for="client-id">Client ID</label>
-                            <input type="number" id="client-id" placeholder="e.g. 123456" required>
-                            <small>Find this in your Strava API Settings.</small>
+                        <!-- Client ID is hardcoded now -->
+                        <div class="form-group" style="display: none;">
+                             <label for="client-id">Client ID</label>
+                             <input type="number" id="client-id" value="184754" disabled>
                         </div>
                         <div class="form-group">
                             <label for="client-secret">Client Secret</label>

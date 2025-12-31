@@ -1,11 +1,12 @@
-// Provided Credentials (from prompt)
+// Provided Credentials
+const DEFAULT_CLIENT_ID = '184754';
 const DEFAULT_CLIENT_SECRET = 'ad0a51b8a437acdd95a4c62e84cb6084c101159c';
 const DEFAULT_ACCESS_TOKEN = '3f4e14e2778f1dc2d4601741cbd26cb53a9bccac';
 
 // State
 let state = {
     accessToken: localStorage.getItem('strava_access_token') || DEFAULT_ACCESS_TOKEN,
-    clientId: localStorage.getItem('strava_client_id') || '',
+    clientId: DEFAULT_CLIENT_ID,
     clientSecret: localStorage.getItem('strava_client_secret') || DEFAULT_CLIENT_SECRET,
     athlete: null,
     activities: []
@@ -20,55 +21,77 @@ const authError = document.getElementById('auth-error');
 
 // Init
 async function init() {
+    // Check for file protocol
+    if (window.location.protocol === 'file:') {
+        showFileProtocolWarning();
+    }
+
     // 1. Check for OAuth Callback Code
     const urlParams = new URLSearchParams(window.location.search);
     const code = urlParams.get('code');
-    const storedClientId = localStorage.getItem('strava_client_id');
-    const storedClientSecret = localStorage.getItem('strava_client_secret');
 
-    if (code && storedClientId && storedClientSecret) {
-        await handleTokenExchange(code, storedClientId, storedClientSecret);
-        // Clear query params to clean URL
-        window.history.replaceState({}, document.title, "/index.html");
+    if (code) {
+        // Exchange code for token
+        await handleTokenExchange(code, state.clientId, state.clientSecret);
+        // Clear query params
+        window.history.replaceState({}, document.title, window.location.pathname);
     }
 
-    // 2. Pre-fill form if needed
-    document.getElementById('client-secret').value = state.clientSecret;
-    if (state.clientId) {
-        document.getElementById('client-id').value = state.clientId;
-    }
+    // 2. Pre-fill form if needed (though mostly hidden now)
+    const secretInput = document.getElementById('client-secret');
+    if (secretInput) secretInput.value = state.clientSecret;
 
     // 3. Try to fetch data
     await loadData();
 
     // 4. Setup Event Listeners
-    authForm.addEventListener('submit', handleAuthSubmit);
+    if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+}
+
+function showFileProtocolWarning() {
+    const warning = document.createElement('div');
+    warning.style.backgroundColor = '#fff3cd';
+    warning.style.color = '#856404';
+    warning.style.padding = '15px';
+    warning.style.marginBottom = '20px';
+    warning.style.border = '1px solid #ffeeba';
+    warning.style.borderRadius = '6px';
+    warning.style.textAlign = 'center';
+    warning.innerHTML = `
+        <strong>⚠️ Protocol Warning:</strong> You are running this file directly (file://).
+        Strava authentication requires a web server (http://).
+        <br>Please run: <code>python3 -m http.server 8000</code> in this folder, then open <a href="http://localhost:8000">http://localhost:8000</a>.
+    `;
+    document.body.insertBefore(warning, document.body.firstChild);
 }
 
 async function handleTokenExchange(code, clientId, clientSecret) {
     try {
+        // Strava requires POST body parameters, usually x-www-form-urlencoded
+        const body = new URLSearchParams({
+            client_id: clientId,
+            client_secret: clientSecret,
+            code: code,
+            grant_type: 'authorization_code'
+        });
+
         const response = await fetch('https://www.strava.com/oauth/token', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                client_id: clientId,
-                client_secret: clientSecret,
-                code: code,
-                grant_type: 'authorization_code'
-            })
+            body: body
         });
 
         const data = await response.json();
         if (data.access_token) {
             state.accessToken = data.access_token;
             localStorage.setItem('strava_access_token', data.access_token);
-            // Refresh token logic is out of scope for this simple demo, but would go here
+            // If we got a refresh token, we should store it too, but omitting for simplicity
         } else {
             console.error('Token Exchange Failed:', data);
-            alert('Failed to exchange token. Check console.');
+            alert('Failed to exchange token. Check console for details.');
         }
     } catch (err) {
         console.error('Network Error during token exchange:', err);
+        alert('Network error during token exchange.');
     }
 }
 
@@ -91,22 +114,20 @@ async function loadData() {
             renderDashboard();
         } else {
             // Profile loaded, but Activities failed (likely scope issue)
-            authSection.classList.remove('hidden');
-            dashboard.classList.add('hidden');
-            authError.classList.remove('hidden');
-            authError.innerHTML = '<strong>Permission Error:</strong> Connected, but cannot read activities. Please re-connect with your Client ID to grant "activity:read_all" permission.';
+            showAuthError('<strong>Permission Error:</strong> Connected, but cannot read activities. Please re-connect to grant "activity:read_all" permission.');
         }
     } else {
         // Profile failed (likely invalid token)
-        userProfile.innerHTML = ''; // Clear header profile
-        authSection.classList.remove('hidden');
-        dashboard.classList.add('hidden');
-        // If we have a token but it failed, it's invalid
-        if (state.accessToken) {
-             authError.classList.remove('hidden');
-             authError.innerHTML = '<strong>Authentication Failed:</strong> Access token is invalid or expired. Please connect again.';
-        }
+        userProfile.innerHTML = '';
+        showAuthError('<strong>Authentication Failed:</strong> Access token is invalid or expired. Please connect again.');
     }
+}
+
+function showAuthError(msg) {
+    authSection.classList.remove('hidden');
+    dashboard.classList.add('hidden');
+    authError.classList.remove('hidden');
+    authError.innerHTML = msg;
 }
 
 async function fetchProfile() {
@@ -129,7 +150,6 @@ async function fetchActivities() {
             headers: { 'Authorization': `Bearer ${state.accessToken}` }
         });
         if (!res.ok) {
-            // Check if it's a scope error (401/403 often means scope missing if token valid for other things)
             const err = await res.json();
             console.warn('Fetch Activities Failed:', err);
             return false;
@@ -155,7 +175,7 @@ function renderProfile() {
 }
 
 function renderDashboard() {
-    const acts = state.activities.filter(a => a.type === 'Run'); // Ensure they are runs
+    const acts = state.activities.filter(a => a.type === 'Run');
     const listBody = document.getElementById('activities-list');
     listBody.innerHTML = '';
 
@@ -166,28 +186,19 @@ function renderDashboard() {
     let paces = [];
 
     acts.forEach(act => {
-        // Date
         const date = new Date(act.start_date).toLocaleDateString();
-
-        // Distance (km)
         const distKm = act.distance / 1000;
         totalDist += distKm;
-
-        // Time
         const timeMin = act.moving_time / 60;
         totalTime += timeMin;
 
-        // Pace (min/km)
         const paceDec = timeMin / distKm;
         paces.push(paceDec);
         const paceMin = Math.floor(paceDec);
         const paceSec = Math.round((paceDec - paceMin) * 60);
         const paceStr = `${paceMin}:${paceSec.toString().padStart(2, '0')}`;
 
-        // Elevation
         totalElev += act.total_elevation_gain;
-
-        // HR
         const hr = act.average_heartrate ? Math.round(act.average_heartrate) : '-';
 
         const tr = document.createElement('tr');
@@ -203,29 +214,22 @@ function renderDashboard() {
         listBody.appendChild(tr);
     });
 
-    // Metric Calculations
     if (paces.length > 0) {
-        // Avg Pace
         const avgPaceDec = paces.reduce((a, b) => a + b, 0) / paces.length;
         const apMin = Math.floor(avgPaceDec);
         const apSec = Math.round((avgPaceDec - apMin) * 60);
         document.getElementById('avg-pace').innerText = `${apMin}:${apSec.toString().padStart(2, '0')}`;
 
-        // Consistency (Std Dev of Pace)
         const variance = paces.reduce((acc, val) => acc + Math.pow(val - avgPaceDec, 2), 0) / paces.length;
         const stdDev = Math.sqrt(variance);
-        // Score: low variance is good. Maybe just show stdDev in seconds?
-        // Let's show "Variance (sec/km)"
         const stdDevSec = Math.round(stdDev * 60);
         document.getElementById('consistency-score').innerText = `±${stdDevSec}s`;
 
-        // Toughness
         const toughness = totalDist > 0 ? (totalElev / totalDist).toFixed(1) : 0;
         document.getElementById('toughness-factor').innerText = toughness;
 
-        // Trend (Last run vs Avg)
-        const lastPace = paces[0]; // API returns newest first
-        const diff = lastPace - avgPaceDec; // negative means faster (good)
+        const lastPace = paces[0];
+        const diff = lastPace - avgPaceDec;
         const trendText = diff < 0 ? 'Faster 🚀' : 'Slower 🐢';
         document.getElementById('recent-trend').innerText = trendText;
     }
@@ -241,21 +245,24 @@ function formatTime(seconds) {
 
 function handleAuthSubmit(e) {
     e.preventDefault();
-    const clientId = document.getElementById('client-id').value;
-    const clientSecret = document.getElementById('client-secret').value;
 
-    if (!clientId) {
-        alert('Client ID is required');
+    // Check protocol again
+    if (window.location.protocol === 'file:') {
+        alert('Cannot connect via file:// protocol. Please run a local server (e.g. python3 -m http.server) and access via http://localhost:8000');
         return;
     }
 
-    // Save for callback
-    localStorage.setItem('strava_client_id', clientId);
+    const clientId = state.clientId;
+    const clientSecret = document.getElementById('client-secret').value;
+
+    // Update secret in state/storage just in case user changed it
+    state.clientSecret = clientSecret;
     localStorage.setItem('strava_client_secret', clientSecret);
 
-    // Redirect
-    const redirectUri = window.location.href.split('?')[0]; // Current URL without params
+    const redirectUri = window.location.href.split('?')[0];
     const scope = 'activity:read_all';
+
+    // Strava OAuth URL
     const authUrl = `https://www.strava.com/oauth/authorize?client_id=${clientId}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&approval_prompt=force&scope=${scope}`;
 
     window.location.href = authUrl;
