@@ -26,6 +26,12 @@ async function init() {
         showFileProtocolWarning();
     }
 
+    // Show current domain hint
+    const domainHint = document.getElementById('domain-hint');
+    if (domainHint) {
+        domainHint.innerText = window.location.hostname;
+    }
+
     // 1. Check for OAuth Callback Code
     const urlParams = new URLSearchParams(window.location.search);
     const code = urlParams.get('code');
