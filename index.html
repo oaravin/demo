@@ -28,6 +28,9 @@
                     <div class="alert error hidden" id="auth-error">
                         <strong>Permission Error:</strong> The current access token lacks permission to read activities. Please provide your Client ID to reconnect with the correct scope.
                     </div>
+                    <div class="alert" style="background-color: #e1f5fe; color: #01579b; border: 1px solid #b3e5fc;">
+                        <small><strong>Note:</strong> If you see a "Bad Request" error, ensure your Strava API Settings "Authorization Callback Domain" includes <code>localhost</code>.</small>
+                    </div>
                     <form id="auth-form">
                         <!-- Client ID is hardcoded now -->
                         <div class="form-group" style="display: none;">

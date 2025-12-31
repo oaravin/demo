@@ -259,7 +259,14 @@ function handleAuthSubmit(e) {
     state.clientSecret = clientSecret;
     localStorage.setItem('strava_client_secret', clientSecret);
 
-    const redirectUri = window.location.href.split('?')[0];
+    // Clean redirect URI: remove index.html and trailing slashes to minimize mismatch errors
+    let redirectUri = window.location.href.split('?')[0];
+    redirectUri = redirectUri.replace(/\/index\.html$/, ''); // Remove index.html
+    redirectUri = redirectUri.replace(/\/$/, ''); // Remove trailing slash
+
+    // If we are at root, redirectUri might be empty string relative to origin? No, href includes origin.
+    // e.g. http://localhost:8000 -> http://localhost:8000
+
     const scope = 'activity:read_all';
 
     // Strava OAuth URL
