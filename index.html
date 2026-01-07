@@ -1,101 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Strava Run Metrics</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <div class="app-container">
-        <header>
-            <div class="logo">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Strava_Logo.svg" alt="Strava Logo" style="height: 30px;">
-                <span>Run Insights</span>
-            </div>
-            <div class="user-profile" id="user-profile">
-                <!-- Profile content will be injected here -->
-                <span class="loading-text">Loading profile...</span>
-            </div>
-        </header>
-
-        <main>
-            <div id="auth-section" class="auth-container hidden">
-                <div class="auth-card">
-                    <h2>Connect to Strava</h2>
-                    <p>To analyze your latest runs, we need access to your Strava activities.</p>
-                    <div class="alert error hidden" id="auth-error">
-                        <strong>Permission Error:</strong> The current access token lacks permission to read activities. Please provide your Client ID to reconnect with the correct scope.
-                    </div>
-                    <div class="alert" style="background-color: #e1f5fe; color: #01579b; border: 1px solid #b3e5fc;">
-                        <small><strong>Note:</strong> If you see a "Bad Request" error, ensure your Strava API Settings "Authorization Callback Domain" matches: <code id="domain-hint">...</code></small>
-                    </div>
-                    <form id="auth-form">
-                        <!-- Client ID is hardcoded now -->
-                        <div class="form-group" style="display: none;">
-                             <label for="client-id">Client ID</label>
-                             <input type="number" id="client-id" value="184754" disabled>
-                        </div>
-                        <div class="form-group">
-                            <label for="client-secret">Client Secret</label>
-                            <input type="password" id="client-secret" placeholder="Client Secret">
-                        </div>
-                        <button type="submit" class="btn-primary">Connect with Strava</button>
-                    </form>
-                </div>
-            </div>
-
-            <div id="dashboard" class="dashboard-container hidden">
-                <div class="metrics-grid">
-                    <div class="metric-card">
-                        <h3>Average Pace</h3>
-                        <div class="value" id="avg-pace">--:--</div>
-                        <div class="unit">min/km</div>
-                    </div>
-                    <div class="metric-card">
-                        <h3>Consistency Score</h3>
-                        <div class="value" id="consistency-score">--</div>
-                        <div class="unit">Pace Variance (lower is better)</div>
-                        <p class="description">Standard deviation of your pace across runs.</p>
-                    </div>
-                    <div class="metric-card">
-                        <h3>Toughness Factor</h3>
-                        <div class="value" id="toughness-factor">--</div>
-                        <div class="unit">m gained / km</div>
-                        <p class="description">Average elevation gain per kilometer.</p>
-                    </div>
-                    <div class="metric-card">
-                        <h3>Recent Trend</h3>
-                        <div class="value" id="recent-trend">--</div>
-                        <div class="unit">vs. previous</div>
-                        <p class="description">Comparison of latest run pace to average.</p>
-                    </div>
-                </div>
-
-                <div class="activities-section">
-                    <h2>Latest 10 Runs</h2>
-                    <table class="activities-table">
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Name</th>
-                                <th>Distance</th>
-                                <th>Time</th>
-                                <th>Pace</th>
-                                <th>Elevation</th>
-                                <th>HR (Avg)</th>
-                            </tr>
-                        </thead>
-                        <tbody id="activities-list">
-                            <!-- Activities will be injected here -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </main>
-    </div>
-
-    <script src="script.js"></script>
-</body>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
