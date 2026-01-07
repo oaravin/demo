@@ -1,0 +1,12 @@
+
+> app@1.0.0 dev
+> vite --port 8000 --host
+
+
+  VITE v7.3.1  ready in 230 ms
+
+  ➜  Local:   http://localhost:8000/
+  ➜  Network: http://192.168.0.2:8000/
+11:26:20 PM [vite] (client) page reload index.html
+11:26:47 PM [vite] (client) page reload index.html
+11:26:47 PM [vite] (client) page reload index.html
