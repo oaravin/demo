@@ -283,3 +283,24 @@ function handleAuthSubmit(e) {
 
 // Start
 init();
+
+// Dark Mode Toggle
+const darkModeToggle = document.getElementById('dark-mode-toggle');
+
+darkModeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    const isDarkMode = document.body.classList.contains('dark-mode');
+    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+    updateToggleButton();
+});
+
+function updateToggleButton() {
+    const isDarkMode = document.body.classList.contains('dark-mode');
+    darkModeToggle.textContent = isDarkMode ? "I'm feeling light" : "I'm feeling dark";
+}
+
+// Apply saved theme on load
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+    updateToggleButton();
+}
