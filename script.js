@@ -18,9 +18,23 @@ const dashboard = document.getElementById('dashboard');
 const userProfile = document.getElementById('user-profile');
 const authForm = document.getElementById('auth-form');
 const authError = document.getElementById('auth-error');
+const darkModeToggle = document.getElementById('dark-mode-toggle');
+
+// Theme setup
+function setInitialTheme() {
+    const isDarkMode = localStorage.getItem('darkMode') === 'true';
+    document.body.classList.toggle('dark-mode', isDarkMode);
+    darkModeToggle.checked = isDarkMode;
+}
 
 // Init
 async function init() {
+    // Setup theme toggle
+    setInitialTheme();
+    darkModeToggle.addEventListener('change', () => {
+        document.body.classList.toggle('dark-mode');
+        localStorage.setItem('darkMode', darkModeToggle.checked);
+    });
     // Check for file protocol
     if (window.location.protocol === 'file:') {
         showFileProtocolWarning();
