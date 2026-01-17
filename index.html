@@ -14,6 +14,14 @@
                 <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Strava_Logo.svg" alt="Strava Logo" style="height: 30px;">
                 <span>Run Insights</span>
             </div>
+            <div class="controls">
+                <div class="theme-switch-wrapper">
+                    <label class="theme-switch" for="checkbox">
+                        <input type="checkbox" id="checkbox" />
+                        <div class="slider round"></div>
+                    </label>
+                </div>
+            </div>
             <div class="user-profile" id="user-profile">
                 <!-- Profile content will be injected here -->
                 <span class="loading-text">Loading profile...</span>
@@ -28,7 +36,7 @@
                     <div class="alert error hidden" id="auth-error">
                         <strong>Permission Error:</strong> The current access token lacks permission to read activities. Please provide your Client ID to reconnect with the correct scope.
                     </div>
-                    <div class="alert" style="background-color: #e1f5fe; color: #01579b; border: 1px solid #b3e5fc;">
+                    <div class="alert info">
                         <small><strong>Note:</strong> If you see a "Bad Request" error, ensure your Strava API Settings "Authorization Callback Domain" matches: <code id="domain-hint">...</code></small>
                     </div>
                     <form id="auth-form">

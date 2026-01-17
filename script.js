@@ -283,3 +283,21 @@ function handleAuthSubmit(e) {
 
 // Start
 init();
+
+const themeToggle = document.getElementById('checkbox');
+
+themeToggle.addEventListener('change', () => {
+    if (themeToggle.checked) {
+        document.body.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+    } else {
+        document.body.removeAttribute('data-theme');
+        localStorage.removeItem('theme');
+    }
+});
+
+const currentTheme = localStorage.getItem('theme');
+if (currentTheme === 'dark') {
+    document.body.setAttribute('data-theme', 'dark');
+    themeToggle.checked = true;
+}
