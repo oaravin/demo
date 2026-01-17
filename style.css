@@ -8,6 +8,14 @@
     --border-color: #e6e6eb;
     --success-color: #4caf50;
     --danger-color: #e91e63;
+
+    /* Alert Colors */
+    --alert-error-bg: #fde8e8;
+    --alert-error-text: #c81e1e;
+    --alert-error-border: #fbd5d5;
+    --alert-info-bg: #e1f5fe;
+    --alert-info-text: #01579b;
+    --alert-info-border: #b3e5fc;
 }
 
 * {
@@ -150,9 +158,15 @@ header {
 }
 
 .alert.error {
-    background-color: #fde8e8;
-    color: #c81e1e;
-    border: 1px solid #fbd5d5;
+    background-color: var(--alert-error-bg);
+    color: var(--alert-error-text);
+    border: 1px solid var(--alert-error-border);
+}
+
+.alert.info {
+    background-color: var(--alert-info-bg);
+    color: var(--alert-info-text);
+    border: 1px solid var(--alert-info-border);
 }
 
 /* Dashboard */
@@ -232,4 +246,76 @@ header {
 
 .hidden {
     display: none !important;
+}
+
+/* Dark Mode */
+body[data-theme="dark"] {
+    --background-color: #121212;
+    --card-background: #1e1e1e;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --border-color: #333333;
+
+    /* Alert Colors */
+    --alert-error-bg: #4d1818;
+    --alert-error-text: #ff9a9a;
+    --alert-error-border: #6e2a2a;
+    --alert-info-bg: #10344a;
+    --alert-info-text: #82cfff;
+    --alert-info-border: #1a5378;
+}
+
+body[data-theme="dark"] .activities-table th {
+    background-color: #2a2a2a;
+}
+
+/* Theme Switch */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
 }
