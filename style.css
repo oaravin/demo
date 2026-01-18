@@ -233,3 +233,60 @@ header {
 .hidden {
     display: none !important;
 }
+
+/* Dark Mode */
+[data-theme="dark"] {
+    --background-color: #1a1a1c;
+    --card-background: #242428;
+    --text-primary: #f0f0f0;
+    --text-secondary: #a0a0a0;
+    --border-color: #36363a;
+}
+
+[data-theme="dark"] .activities-table th {
+    background-color: #1e1e20;
+}
+
+/* Theme Switcher */
+.theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-switcher label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+#theme-toggle {
+    appearance: none;
+    width: 40px;
+    height: 20px;
+    background-color: var(--border-color);
+    border-radius: 10px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#theme-toggle::before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: white;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s;
+}
+
+#theme-toggle:checked {
+    background-color: var(--primary-color);
+}
+
+#theme-toggle:checked::before {
+    transform: translateX(20px);
+}

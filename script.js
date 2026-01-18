@@ -281,5 +281,43 @@ function handleAuthSubmit(e) {
     window.location.href = authUrl;
 }
 
+// Theme Switcher Logic
+const themeToggle = document.getElementById('theme-toggle');
+
+function applyTheme(theme) {
+    if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeToggle.checked = true;
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeToggle.checked = false;
+    }
+}
+
+function handleThemeToggle() {
+    const newTheme = themeToggle.checked ? 'dark' : 'light';
+    localStorage.setItem('theme', newTheme);
+    applyTheme(newTheme);
+}
+
+function initializeTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (savedTheme) {
+        applyTheme(savedTheme);
+    } else if (systemPrefersDark) {
+        applyTheme('dark');
+    } else {
+        applyTheme('light');
+    }
+}
+
+// Event Listeners for Theme
+if (themeToggle) {
+    themeToggle.addEventListener('change', handleThemeToggle);
+}
+
 // Start
 init();
+initializeTheme();
