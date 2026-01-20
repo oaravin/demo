@@ -234,6 +234,29 @@ header {
     display: none !important;
 }
 
+.header-left-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn:hover {
+    background-color: var(--text-primary);
+    color: var(--background-color);
+    border-color: var(--text-primary);
+}
+
 /* Dark Mode */
 body.dark-mode {
     --background-color: #1a1a1f;
@@ -245,46 +268,4 @@ body.dark-mode {
 
 body.dark-mode .activities-table th {
     background-color: #1e1e22;
-}
-
-/* Theme Switcher */
-.theme-switcher {
-    display: flex;
-    align-items: center;
-    margin-left: 20px;
-}
-
-.theme-toggle-checkbox {
-    display: none;
-}
-
-.theme-toggle-label {
-    display: block;
-    position: relative;
-    width: 50px;
-    height: 26px;
-    border-radius: 13px;
-    background-color: #ccc;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.theme-toggle-label::after {
-    content: '';
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background-color: white;
-    transition: transform 0.2s ease;
-}
-
-.theme-toggle-checkbox:checked + .theme-toggle-label {
-    background-color: var(--primary-color);
-}
-
-.theme-toggle-checkbox:checked + .theme-toggle-label::after {
-    transform: translateX(24px);
 }

@@ -281,21 +281,28 @@ function handleAuthSubmit(e) {
     window.location.href = authUrl;
 }
 
-function setupThemeSwitcher() {
-    const themeToggle = document.getElementById('theme-toggle');
-    const currentTheme = localStorage.getItem('theme');
+function setupThemeButton() {
+    const themeBtn = document.getElementById('theme-btn');
+    const body = document.body;
 
+    // Apply the saved theme on page load
+    const currentTheme = localStorage.getItem('theme');
     if (currentTheme === 'dark') {
-        document.body.classList.add('dark-mode');
-        themeToggle.checked = true;
+        body.classList.add('dark-mode');
+        themeBtn.textContent = 'I’m feeling light';
+    } else {
+        themeBtn.textContent = 'I’m feeling dark';
     }
 
-    themeToggle.addEventListener('change', () => {
-        if (themeToggle.checked) {
-            document.body.classList.add('dark-mode');
+    // Add click event listener to the button
+    themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+
+        if (body.classList.contains('dark-mode')) {
+            themeBtn.textContent = 'I’m feeling light';
             localStorage.setItem('theme', 'dark');
         } else {
-            document.body.classList.remove('dark-mode');
+            themeBtn.textContent = 'I’m feeling dark';
             localStorage.setItem('theme', 'light');
         }
     });
@@ -303,4 +310,4 @@ function setupThemeSwitcher() {
 
 // Start
 init();
-setupThemeSwitcher();
+setupThemeButton();
