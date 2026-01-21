@@ -281,5 +281,14 @@ function handleAuthSubmit(e) {
     window.location.href = authUrl;
 }
 
+const darkModeToggle = document.getElementById('dark-mode-toggle');
+if (darkModeToggle) {
+    darkModeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        const isDarkMode = document.body.classList.contains('dark-mode');
+        darkModeToggle.textContent = isDarkMode ? "I'm feeling light" : "I'm feeling dark";
+    });
+}
+
 // Start
 init();
