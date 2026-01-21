@@ -233,3 +233,39 @@ header {
 .hidden {
     display: none !important;
 }
+
+.header-left-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn:hover {
+    background-color: var(--text-primary);
+    color: var(--background-color);
+    border-color: var(--text-primary);
+}
+
+/* Dark Mode */
+body.dark-mode {
+    --background-color: #1a1a1f;
+    --card-background: #242428;
+    --text-primary: #f7f7fa;
+    --text-secondary: #a0a0a8;
+    --border-color: #3a3a40;
+}
+
+body.dark-mode .activities-table th {
+    background-color: #1e1e22;
+}

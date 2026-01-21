@@ -281,5 +281,33 @@ function handleAuthSubmit(e) {
     window.location.href = authUrl;
 }
 
+function setupThemeButton() {
+    const themeBtn = document.getElementById('theme-btn');
+    const body = document.body;
+
+    // Apply the saved theme on page load
+    const currentTheme = localStorage.getItem('theme');
+    if (currentTheme === 'dark') {
+        body.classList.add('dark-mode');
+        themeBtn.textContent = 'I’m feeling light';
+    } else {
+        themeBtn.textContent = 'I’m feeling dark';
+    }
+
+    // Add click event listener to the button
+    themeBtn.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+
+        if (body.classList.contains('dark-mode')) {
+            themeBtn.textContent = 'I’m feeling light';
+            localStorage.setItem('theme', 'dark');
+        } else {
+            themeBtn.textContent = 'I’m feeling dark';
+            localStorage.setItem('theme', 'light');
+        }
+    });
+}
+
 // Start
 init();
+setupThemeButton();
