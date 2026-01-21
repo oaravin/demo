@@ -10,6 +10,18 @@
     --danger-color: #e91e63;
 }
 
+:root[data-theme='dark'] {
+    --primary-color: #fc4c02;
+    --primary-hover: #e34402;
+    --background-color: #1a1a1a;
+    --card-background: #2a2a2a;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --border-color: #3a3a3a;
+    --success-color: #4caf50;
+    --danger-color: #e91e63;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;

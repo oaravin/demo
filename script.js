@@ -281,5 +281,36 @@ function handleAuthSubmit(e) {
     window.location.href = authUrl;
 }
 
+// Dark Mode Toggle
+const darkModeToggle = document.getElementById('dark-mode-toggle');
+
+function setDarkMode(isDark) {
+    const html = document.documentElement;
+    if (isDark) {
+        html.setAttribute('data-theme', 'dark');
+        darkModeToggle.textContent = "I'm feeling light";
+        localStorage.setItem('theme', 'dark');
+    } else {
+        html.setAttribute('data-theme', 'light');
+        darkModeToggle.textContent = "I'm feeling dark";
+        localStorage.setItem('theme', 'light');
+    }
+}
+
+darkModeToggle.addEventListener('click', () => {
+    const html = document.documentElement;
+    const isDarkMode = html.getAttribute('data-theme') === 'dark';
+    setDarkMode(!isDarkMode);
+});
+
+// Apply saved theme on initial load
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+    setDarkMode(savedTheme === 'dark');
+} else {
+    // Default to light theme
+    setDarkMode(false);
+}
+
 // Start
 init();
