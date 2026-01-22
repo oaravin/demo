@@ -281,5 +281,34 @@ function handleAuthSubmit(e) {
     window.location.href = authUrl;
 }
 
+// Theme Switcher Logic
+const themeToggle = document.getElementById('theme-toggle');
+
+function applyTheme(theme) {
+    if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeToggle.checked = true;
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+        themeToggle.checked = false;
+    }
+}
+
+function handleThemeToggle() {
+    if (themeToggle.checked) {
+        localStorage.setItem('theme', 'dark');
+        applyTheme('dark');
+    } else {
+        localStorage.setItem('theme', 'light');
+        applyTheme('light');
+    }
+}
+
+// Apply saved theme on initial load
+const savedTheme = localStorage.getItem('theme') || 'light';
+applyTheme(savedTheme);
+
+themeToggle.addEventListener('change', handleThemeToggle);
+
 // Start
 init();
