@@ -8,6 +8,10 @@
     --border-color: #e6e6eb;
     --success-color: #4caf50;
     --danger-color: #e91e63;
+    --table-header-background: #fafafa;
+    --alert-error-background: #fde8e8;
+    --alert-error-color: #c81e1e;
+    --alert-error-border: #fbd5d5;
 }
 
 * {
@@ -150,9 +154,9 @@ header {
 }
 
 .alert.error {
-    background-color: #fde8e8;
-    color: #c81e1e;
-    border: 1px solid #fbd5d5;
+    background-color: var(--alert-error-background);
+    color: var(--alert-error-color);
+    border: 1px solid var(--alert-error-border);
 }
 
 /* Dashboard */
@@ -220,7 +224,7 @@ header {
 }
 
 .activities-table th {
-    background-color: #fafafa;
+    background-color: var(--table-header-background);
     font-weight: 600;
     color: var(--text-secondary);
     font-size: 0.9rem;
@@ -232,4 +236,80 @@ header {
 
 .hidden {
     display: none !important;
+}
+
+body.dark-mode {
+    --background-color: #121212;
+    --card-background: #1E1E1E;
+    --text-primary: #E0E0E0;
+    --text-secondary: #BDBDBD;
+    --border-color: #333333;
+    --table-header-background: #2a2a2a;
+    --alert-error-background: #4d1f1f;
+    --alert-error-color: #f7baba;
+    --alert-error-border: #8b2c2c;
+}
+
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color);
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px var(--primary-color);
+}
+
+input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+}
+
+.slider.round {
+    border-radius: 34px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
 }
