@@ -283,3 +283,23 @@ function handleAuthSubmit(e) {
 
 // Start
 init();
+
+// Dark Mode Toggle
+const themeToggle = document.getElementById('theme-toggle');
+
+function setInitialTheme() {
+    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    themeToggle.textContent = savedTheme === 'dark' ? "I'm feeling light" : "I'm feeling dark";
+}
+
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    themeToggle.textContent = newTheme === 'dark' ? "I'm feeling light" : "I'm feeling dark";
+}
+
+themeToggle.addEventListener('click', toggleTheme);
+document.addEventListener('DOMContentLoaded', setInitialTheme);
