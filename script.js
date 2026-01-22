@@ -281,5 +281,26 @@ function handleAuthSubmit(e) {
     window.location.href = authUrl;
 }
 
+function handleThemeSwitch() {
+    const themeToggle = document.getElementById('checkbox');
+    themeToggle.addEventListener('change', function() {
+        if (this.checked) {
+            document.body.classList.add('dark-mode');
+            localStorage.setItem('theme', 'dark-mode');
+        } else {
+            document.body.classList.remove('dark-mode');
+            localStorage.removeItem('theme');
+        }
+    });
+
+    // Apply saved theme on load
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+        document.body.classList.add(savedTheme);
+        themeToggle.checked = true;
+    }
+}
+
 // Start
 init();
+handleThemeSwitch();
