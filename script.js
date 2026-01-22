@@ -283,3 +283,34 @@ function handleAuthSubmit(e) {
 
 // Start
 init();
+
+// --- Dark Mode Logic ---
+const themeToggle = document.getElementById('theme-toggle');
+
+function applyTheme(theme) {
+    if (theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        if (themeToggle) themeToggle.textContent = "I'm feeling light";
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+        if (themeToggle) themeToggle.textContent = "I'm feeling dark";
+    }
+}
+
+function toggleTheme() {
+    const currentThemeIsDark = document.documentElement.hasAttribute('data-theme');
+    const newTheme = currentThemeIsDark ? 'light' : 'dark';
+    localStorage.setItem('theme', newTheme);
+    applyTheme(newTheme);
+}
+
+if (themeToggle) {
+    themeToggle.addEventListener('click', toggleTheme);
+}
+
+// Apply saved theme on initial load
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+    applyTheme(savedTheme);
+}
+// --- End Dark Mode Logic ---
