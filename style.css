@@ -10,6 +10,14 @@
     --danger-color: #e91e63;
 }
 
+[data-theme='dark'] {
+    --background-color: #1a1a1f;
+    --card-background: #24242a;
+    --text-primary: #f0f0f0;
+    --text-secondary: #a0a0a0;
+    --border-color: #3a3a40;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -89,6 +97,21 @@ header {
 
 .btn-primary:hover {
     background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: var(--border-color);
 }
 
 /* Auth Section */
@@ -220,7 +243,7 @@ header {
 }
 
 .activities-table th {
-    background-color: #fafafa;
+    background-color: var(--card-background);
     font-weight: 600;
     color: var(--text-secondary);
     font-size: 0.9rem;
