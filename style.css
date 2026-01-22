@@ -233,3 +233,82 @@ header {
 .hidden {
     display: none !important;
 }
+
+/* Theme Switcher */
+.theme-switcher {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
+}
+
+#theme-toggle {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+#theme-toggle + label {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 24px;
+    background-color: #ccc;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#theme-toggle + label::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+#theme-toggle:checked + label {
+    background-color: var(--primary-color);
+}
+
+#theme-toggle:checked + label::before {
+    transform: translateX(16px);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Dark Theme */
+[data-theme='dark'] {
+    --background-color: #1a1a1d;
+    --card-background: #2c2c31;
+    --text-primary: #f0f0f0;
+    --text-secondary: #a9a9b3;
+    --border-color: #404044;
+}
+
+[data-theme='dark'] .activities-table th {
+    background-color: #252528;
+}
+
+[data-theme='dark'] .auth-card {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+[data-theme='dark'] .metric-card,
+[data-theme='dark'] .activities-table {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
