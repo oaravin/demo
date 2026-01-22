@@ -18,6 +18,7 @@ const dashboard = document.getElementById('dashboard');
 const userProfile = document.getElementById('user-profile');
 const authForm = document.getElementById('auth-form');
 const authError = document.getElementById('auth-error');
+const themeToggleButton = document.getElementById('theme-toggle');
 
 // Init
 async function init() {
@@ -52,6 +53,10 @@ async function init() {
 
     // 4. Setup Event Listeners
     if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+    if (themeToggleButton) themeToggleButton.addEventListener('click', handleThemeToggle);
+
+    // 5. Apply initial theme
+    applyInitialTheme();
 }
 
 function showFileProtocolWarning() {
@@ -247,6 +252,26 @@ function formatTime(seconds) {
     const s = seconds % 60;
     if (h > 0) return `${h}h ${m}m`;
     return `${m}m ${s}s`;
+}
+
+function handleThemeToggle() {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateThemeButtonText(newTheme);
+}
+
+function applyInitialTheme() {
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    updateThemeButtonText(savedTheme);
+}
+
+function updateThemeButtonText(theme) {
+    if (themeToggleButton) {
+        themeToggleButton.textContent = theme === 'dark' ? "I'm feeling light" : "I'm feeling dark";
+    }
 }
 
 function handleAuthSubmit(e) {

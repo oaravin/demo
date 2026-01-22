@@ -10,6 +10,16 @@
     --danger-color: #e91e63;
 }
 
+[data-theme="dark"] {
+    --primary-color: #fc4c02;
+    --primary-hover: #e34402;
+    --background-color: #121212;
+    --card-background: #1e1e1e;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --border-color: #333333;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -89,6 +99,22 @@ header {
 
 .btn-primary:hover {
     background-color: var(--primary-hover);
+}
+
+.btn-secondary {
+    background-color: var(--card-background);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: var(--background-color);
 }
 
 /* Auth Section */
