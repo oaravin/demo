@@ -51,7 +51,27 @@ async function init() {
     await loadData();
 
     // 4. Setup Event Listeners
+    const themeToggleButton = document.getElementById('theme-toggle');
     if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+    themeToggleButton.addEventListener('click', () => {
+        const html = document.documentElement;
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+            html.removeAttribute('data-theme');
+            localStorage.removeItem('theme');
+            themeToggleButton.textContent = "I'm feeling dark";
+        } else {
+            html.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+            themeToggleButton.textContent = "I'm feeling light";
+        }
+    });
+
+    // 5. Load saved theme
+    if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        themeToggleButton.textContent = "I'm feeling light";
+    }
 }
 
 function showFileProtocolWarning() {
