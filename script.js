@@ -283,3 +283,30 @@ function handleAuthSubmit(e) {
 
 // Start
 init();
+
+// Theme Switching
+const themeToggleButton = document.getElementById('theme-toggle');
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (theme === 'dark') {
+        themeToggleButton.textContent = "I'm feeling light";
+    } else {
+        themeToggleButton.textContent = "I'm feeling dark";
+    }
+}
+
+themeToggleButton.addEventListener('click', () => {
+    let currentTheme = document.documentElement.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', newTheme);
+    applyTheme(newTheme);
+});
+
+// Load saved theme
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+    applyTheme(savedTheme);
+} else {
+    applyTheme('light'); // Default to light
+}
