@@ -10,6 +10,14 @@
     --danger-color: #e91e63;
 }
 
+body.dark-mode {
+    --background-color: #1a1a1a;
+    --card-background: #2a2a2a;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --border-color: #3a3a3a;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -21,6 +29,7 @@ body {
     background-color: var(--background-color);
     color: var(--text-primary);
     line-height: 1.5;
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .app-container {
@@ -91,6 +100,22 @@ header {
     background-color: var(--primary-hover);
 }
 
+.btn-secondary {
+    background-color: var(--card-background);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: var(--border-color);
+}
+
 /* Auth Section */
 .auth-container {
     display: flex;
@@ -133,6 +158,8 @@ header {
     border: 1px solid var(--border-color);
     border-radius: 6px;
     font-size: 1rem;
+    background-color: var(--background-color);
+    color: var(--text-primary);
 }
 
 .form-group small {
@@ -153,6 +180,12 @@ header {
     background-color: #fde8e8;
     color: #c81e1e;
     border: 1px solid #fbd5d5;
+}
+
+body.dark-mode .alert.error {
+    background-color: #4d2a2a;
+    color: #ffbaba;
+    border-color: #7c4c4c;
 }
 
 /* Dashboard */
@@ -220,7 +253,7 @@ header {
 }
 
 .activities-table th {
-    background-color: #fafafa;
+    background-color: var(--background-color);
     font-weight: 600;
     color: var(--text-secondary);
     font-size: 0.9rem;
