@@ -119,8 +119,19 @@ async function loadData() {
             dashboard.classList.remove('hidden');
             renderDashboard();
         } else {
-            // Profile loaded, but Activities failed (likely scope issue)
-            showAuthError('<strong>Permission Error:</strong> Connected, but cannot read activities. Please re-connect to grant "activity:read_all" permission.');
+            // If fetching from Strava fails, try to load from our cache
+            console.log('Fetching from Strava failed, trying cache...');
+            const cachedActivities = await fetchCachedActivities();
+            if (cachedActivities && cachedActivities.length > 0) {
+                state.activities = cachedActivities;
+                authSection.classList.add('hidden');
+                dashboard.classList.remove('hidden');
+                renderDashboard();
+                console.log('Successfully loaded activities from cache.');
+            } else {
+                // Profile loaded, but both Strava and Cache failed
+                showAuthError('<strong>Permission Error:</strong> Connected, but cannot read activities. Please re-connect to grant "activity:read_all" permission.');
+            }
         }
     } else {
         // Profile failed (likely invalid token)
@@ -160,11 +171,47 @@ async function fetchActivities() {
             console.warn('Fetch Activities Failed:', err);
             return false;
         }
-        state.activities = await res.json();
+        const activities = await res.json();
+        state.activities = activities;
+
+        // After successfully fetching from Strava, store it in our database
+        await storeActivitiesInCache(activities);
+
         return true;
     } catch (e) {
         console.error(e);
         return false;
+    }
+}
+
+async function fetchCachedActivities() {
+    try {
+        const res = await fetch('/api/get-activities');
+        if (!res.ok) {
+            console.warn('Fetching from cache failed:', await res.text());
+            return null;
+        }
+        return await res.json();
+    } catch (e) {
+        console.error('Network error fetching from cache:', e);
+        return null;
+    }
+}
+
+async function storeActivitiesInCache(activities) {
+    try {
+        const res = await fetch('/api/store-activities', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(activities)
+        });
+        if (!res.ok) {
+            console.warn('Storing in cache failed:', await res.text());
+        } else {
+            console.log('Successfully stored activities in cache.');
+        }
+    } catch (e) {
+        console.error('Network error storing in cache:', e);
     }
 }
 
