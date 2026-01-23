@@ -156,16 +156,46 @@ async function fetchActivities() {
             headers: { 'Authorization': `Bearer ${state.accessToken}` }
         });
         if (!res.ok) {
-            const err = await res.json();
-            console.warn('Fetch Activities Failed:', err);
-            return false;
+            // Try cache if Strava fails
+            console.warn('Strava fetch failed, trying cache...');
+            return await fetchCachedActivities();
         }
         state.activities = await res.json();
+
+        // Sync to DB (fire and forget)
+        syncActivities(state.activities);
+
         return true;
     } catch (e) {
         console.error(e);
-        return false;
+        // Try cache on network error
+        return await fetchCachedActivities();
     }
+}
+
+async function syncActivities(activities) {
+    try {
+        await fetch('/api/sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(activities)
+        });
+    } catch (e) {
+        console.error('Sync failed', e);
+    }
+}
+
+async function fetchCachedActivities() {
+    try {
+        const res = await fetch('/api/activities');
+        if (res.ok) {
+            state.activities = await res.json();
+            return state.activities.length > 0;
+        }
+    } catch (e) {
+        console.error('Cache fetch failed', e);
+    }
+    return false;
 }
 
 function renderProfile() {
