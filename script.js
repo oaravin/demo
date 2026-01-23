@@ -13,4 +13,32 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // Dark Mode Toggle
+    const toggleButton = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    // Check for saved user preference
+    const currentTheme = localStorage.getItem('theme');
+    if (currentTheme) {
+        body.classList.add(currentTheme);
+        if (currentTheme === 'dark-mode') {
+            toggleButton.textContent = '☀️';
+        }
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        body.classList.add('dark-mode');
+        toggleButton.textContent = '☀️';
+    }
+
+    toggleButton.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+
+        if (body.classList.contains('dark-mode')) {
+            toggleButton.textContent = '☀️';
+            localStorage.setItem('theme', 'dark-mode');
+        } else {
+            toggleButton.textContent = '🌙';
+            localStorage.setItem('theme', 'light');
+        }
+    });
 });
