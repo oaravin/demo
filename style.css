@@ -10,6 +10,16 @@
     --danger-color: #e91e63;
 }
 
+.dark-mode {
+    --primary-color: #fc4c02;
+    --primary-hover: #e34402;
+    --background-color: #121212;
+    --card-background: #1e1e1e;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --border-color: #333333;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -36,6 +46,12 @@ header {
     padding: 20px 0;
     margin-bottom: 40px;
     border-bottom: 1px solid var(--border-color);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
 }
 
 .logo {

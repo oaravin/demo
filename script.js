@@ -52,6 +52,8 @@ async function init() {
 
     // 4. Setup Event Listeners
     if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+    setupThemeToggle();
+    loadTheme();
 }
 
 function showFileProtocolWarning() {
@@ -283,3 +285,26 @@ function handleAuthSubmit(e) {
 
 // Start
 init();
+
+function setupThemeToggle() {
+    const themeToggle = document.getElementById('theme-toggle');
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+            themeToggle.textContent = isDarkMode ? "I'm feeling light" : "I'm feeling dark";
+        });
+    }
+}
+
+function loadTheme() {
+    const theme = localStorage.getItem('theme');
+    const themeToggle = document.getElementById('theme-toggle');
+    if (theme === 'dark') {
+        document.body.classList.add('dark-mode');
+        if (themeToggle) themeToggle.textContent = "I'm feeling light";
+    } else {
+        if (themeToggle) themeToggle.textContent = "I'm feeling dark";
+    }
+}
