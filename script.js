@@ -18,6 +18,7 @@ const dashboard = document.getElementById('dashboard');
 const userProfile = document.getElementById('user-profile');
 const authForm = document.getElementById('auth-form');
 const authError = document.getElementById('auth-error');
+const themeToggle = document.getElementById('theme-toggle');
 
 // Init
 async function init() {
@@ -52,6 +53,10 @@ async function init() {
 
     // 4. Setup Event Listeners
     if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+    if (themeToggle) themeToggle.addEventListener('change', handleThemeChange);
+
+    // 5. Apply initial theme
+    applyInitialTheme();
 }
 
 function showFileProtocolWarning() {
@@ -279,6 +284,27 @@ function handleAuthSubmit(e) {
     const authUrl = `https://www.strava.com/oauth/authorize?client_id=${clientId}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&approval_prompt=force&scope=${scope}`;
 
     window.location.href = authUrl;
+}
+
+function handleThemeChange(e) {
+    if (e.target.checked) {
+        document.body.classList.add('dark-mode');
+        localStorage.setItem('theme', 'dark');
+    } else {
+        document.body.classList.remove('dark-mode');
+        localStorage.setItem('theme', 'light');
+    }
+}
+
+function applyInitialTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+        document.body.classList.add('dark-mode');
+        if (themeToggle) themeToggle.checked = true;
+    } else {
+        document.body.classList.remove('dark-mode');
+        if (themeToggle) themeToggle.checked = false;
+    }
 }
 
 // Start
