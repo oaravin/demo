@@ -10,6 +10,14 @@
     --danger-color: #e91e63;
 }
 
+html[data-theme="dark"] {
+    --background-color: #1a1a1d;
+    --card-background: #2c2c31;
+    --text-primary: #f0f0f0;
+    --text-secondary: #a9a9b3;
+    --border-color: #44444a;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
