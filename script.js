@@ -18,9 +18,16 @@ const dashboard = document.getElementById('dashboard');
 const userProfile = document.getElementById('user-profile');
 const authForm = document.getElementById('auth-form');
 const authError = document.getElementById('auth-error');
+const darkModeToggle = document.getElementById('dark-mode-toggle');
 
 // Init
 async function init() {
+    // Apply saved theme
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+        setDarkMode(savedTheme === 'dark');
+    }
+
     // Check for file protocol
     if (window.location.protocol === 'file:') {
         showFileProtocolWarning();
@@ -52,7 +59,26 @@ async function init() {
 
     // 4. Setup Event Listeners
     if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+    if (darkModeToggle) darkModeToggle.addEventListener('click', handleThemeToggle);
 }
+
+function setDarkMode(isDark) {
+    if (isDark) {
+        document.body.classList.add('dark-mode');
+        darkModeToggle.textContent = "I'm feeling light";
+        localStorage.setItem('theme', 'dark');
+    } else {
+        document.body.classList.remove('dark-mode');
+        darkModeToggle.textContent = "I'm feeling dark";
+        localStorage.setItem('theme', 'light');
+    }
+}
+
+function handleThemeToggle() {
+    const isDarkMode = document.body.classList.contains('dark-mode');
+    setDarkMode(!isDarkMode);
+}
+
 
 function showFileProtocolWarning() {
     const warning = document.createElement('div');
