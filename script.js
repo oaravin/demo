@@ -18,9 +18,12 @@ const dashboard = document.getElementById('dashboard');
 const userProfile = document.getElementById('user-profile');
 const authForm = document.getElementById('auth-form');
 const authError = document.getElementById('auth-error');
+const themeToggleBtn = document.getElementById('theme-toggle');
 
 // Init
 async function init() {
+    initTheme();
+
     // Check for file protocol
     if (window.location.protocol === 'file:') {
         showFileProtocolWarning();
@@ -283,3 +286,27 @@ function handleAuthSubmit(e) {
 
 // Start
 init();
+
+function initTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.body.classList.add('dark-mode');
+        if(themeToggleBtn) themeToggleBtn.innerText = '☀️';
+    } else {
+        document.body.classList.remove('dark-mode');
+        if(themeToggleBtn) themeToggleBtn.innerText = '🌙';
+    }
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', toggleTheme);
+    }
+}
+
+function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    themeToggleBtn.innerText = isDark ? '☀️' : '🌙';
+}
