@@ -144,3 +144,36 @@ footer {
     font-size: 0.9rem;
     color: #777;
 }
+
+[data-theme='dark'] {
+    --primary-color: #3498db;
+    --secondary-color: #2c3e50;
+    --background-color: #1a1a1a;
+    --text-color: #f0f0f0;
+}
+
+[data-theme='dark'] body {
+    background: var(--background-color);
+    color: var(--text-color);
+}
+
+[data-theme='dark'] header {
+    background: #2c3e50;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+[data-theme='dark'] .nav-links a {
+    color: #f0f0f0;
+}
+
+[data-theme='dark'] th {
+    background-color: #333;
+}
+
+[data-theme='dark'] td {
+    border: 1px solid #555;
+}
+
+[data-theme='dark'] footer {
+    background: #2c3e50;
+}
