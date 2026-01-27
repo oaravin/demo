@@ -104,10 +104,29 @@ async function handleTokenExchange(code, clientId, clientSecret) {
 async function loadData() {
     userProfile.innerHTML = '<span class="loading-text">Loading...</span>';
 
-    // Fetch Athlete Profile
+    // 1. Try to load from Cache first for better UX
+    const lastAthleteId = localStorage.getItem('last_athlete_id');
+    if (lastAthleteId) {
+        const cachedData = await fetchFromCache(lastAthleteId);
+        if (cachedData) {
+            console.log('Loaded from cache:', cachedData);
+            state.athlete = cachedData.athlete;
+            state.activities = cachedData.activities;
+
+            renderProfile();
+            authSection.classList.add('hidden');
+            dashboard.classList.remove('hidden');
+            renderDashboard();
+        }
+    }
+
+    // 2. Fetch fresh data from Strava
     const profileSuccess = await fetchProfile();
 
     if (profileSuccess) {
+        // Update last athlete ID
+        localStorage.setItem('last_athlete_id', state.athlete.id);
+
         // Render Profile
         renderProfile();
 
@@ -115,17 +134,52 @@ async function loadData() {
         const activitiesSuccess = await fetchActivities();
 
         if (activitiesSuccess) {
+            // 3. Update Cache in background
+            updateCache(state.athlete, state.activities);
+
             authSection.classList.add('hidden');
             dashboard.classList.remove('hidden');
             renderDashboard();
         } else {
-            // Profile loaded, but Activities failed (likely scope issue)
-            showAuthError('<strong>Permission Error:</strong> Connected, but cannot read activities. Please re-connect to grant "activity:read_all" permission.');
+            if (!state.activities.length) {
+                showAuthError('<strong>Permission Error:</strong> Connected, but cannot read activities. Please re-connect to grant "activity:read_all" permission.');
+            }
         }
     } else {
         // Profile failed (likely invalid token)
-        userProfile.innerHTML = '';
-        showAuthError('<strong>Authentication Failed:</strong> Access token is invalid or expired. Please connect again.');
+        if (!state.athlete) {
+            userProfile.innerHTML = '';
+            showAuthError('<strong>Authentication Failed:</strong> Access token is invalid or expired. Please connect again.');
+        } else {
+            console.warn('Using stale cached data as Strava fetch failed.');
+        }
+    }
+}
+
+async function fetchFromCache(athleteId) {
+    try {
+        const res = await fetch(`/api/strava-cache?athleteId=${athleteId}`);
+        if (res.ok) {
+            return await res.json();
+        }
+    } catch (e) {
+        console.error('Failed to fetch from cache:', e);
+    }
+    return null;
+}
+
+async function updateCache(athlete, activities) {
+    try {
+        const res = await fetch('/api/strava-cache', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ athlete, activities })
+        });
+        if (res.ok) {
+            console.log('Cache updated successfully');
+        }
+    } catch (e) {
+        console.error('Failed to update cache:', e);
     }
 }
 
@@ -171,8 +225,9 @@ async function fetchActivities() {
 function renderProfile() {
     if (!state.athlete) return;
     const a = state.athlete;
+    const profileImg = a.profile || a.profile_img; // Handle both Strava and Cache formats
     userProfile.innerHTML = `
-        <img src="${a.profile}" alt="${a.firstname}" class="user-avatar">
+        <img src="${profileImg}" alt="${a.firstname}" class="user-avatar">
         <div class="user-info">
             <span class="user-name">${a.firstname} ${a.lastname}</span>
             <span class="user-location">${a.city || ''}, ${a.state || ''}</span>
