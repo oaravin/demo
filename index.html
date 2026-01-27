@@ -4,96 +4,133 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Strava Run Metrics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="app-container">
-        <header>
-            <div class="logo">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Strava_Logo.svg" alt="Strava Logo" style="height: 30px;">
-                <span>Run Insights</span>
+        <header class="main-header">
+            <div class="header-left">
+                <div class="logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Strava_Logo.svg" alt="Strava Logo">
+                    <h1>Running Dashboard</h1>
+                </div>
             </div>
-            <div class="user-profile" id="user-profile">
-                <!-- Profile content will be injected here -->
-                <span class="loading-text">Loading profile...</span>
+            <div class="header-right">
+                <button id="btn-disconnect" class="btn-secondary hidden">Disconnect Strava</button>
+                <div class="user-profile" id="user-profile">
+                    <!-- Profile content will be injected here -->
+                </div>
             </div>
         </header>
 
         <main>
             <div id="auth-section" class="auth-container hidden">
                 <div class="auth-card">
+                    <div class="auth-icon">🏃‍♂️</div>
                     <h2>Connect to Strava</h2>
-                    <p>To analyze your latest runs, we need access to your Strava activities.</p>
-                    <div class="alert error hidden" id="auth-error">
-                        <strong>Permission Error:</strong> The current access token lacks permission to read activities. Please provide your Client ID to reconnect with the correct scope.
-                    </div>
-                    <div class="alert" style="background-color: #e1f5fe; color: #01579b; border: 1px solid #b3e5fc;">
-                        <small><strong>Note:</strong> If you see a "Bad Request" error, ensure your Strava API Settings "Authorization Callback Domain" matches: <code id="domain-hint">...</code></small>
-                    </div>
+                    <p>Unlock deep insights into your running performance by connecting your Strava account.</p>
+
+                    <div class="alert error hidden" id="auth-error"></div>
+
                     <form id="auth-form">
-                        <!-- Client ID is hardcoded now -->
-                        <div class="form-group" style="display: none;">
-                             <label for="client-id">Client ID</label>
-                             <input type="number" id="client-id" value="184754" disabled>
-                        </div>
                         <div class="form-group">
                             <label for="client-secret">Client Secret</label>
-                            <input type="password" id="client-secret" placeholder="Client Secret">
+                            <input type="password" id="client-secret" placeholder="Enter your Strava Client Secret">
+                            <small>Find this in your <a href="https://www.strava.com/settings/api" target="_blank">Strava API Settings</a></small>
                         </div>
-                        <button type="submit" class="btn-primary">Connect with Strava</button>
+                        <button type="submit" class="btn-primary full-width">Connect with Strava</button>
                     </form>
                 </div>
             </div>
 
             <div id="dashboard" class="dashboard-container hidden">
-                <div class="metrics-grid">
-                    <div class="metric-card">
-                        <h3>Average Pace</h3>
-                        <div class="value" id="avg-pace">--:--</div>
-                        <div class="unit">min/km</div>
+                <section class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Metrics Overview</h2>
+                        <span class="badge">Last 10 Runs</span>
                     </div>
-                    <div class="metric-card">
-                        <h3>Consistency Score</h3>
-                        <div class="value" id="consistency-score">--</div>
-                        <div class="unit">Pace Variance (lower is better)</div>
-                        <p class="description">Standard deviation of your pace across runs.</p>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">Average Pace</div>
+                            <div class="metric-value-container">
+                                <span class="value" id="avg-pace">--:--</span>
+                                <span class="unit">/km</span>
+                            </div>
+                            <div class="metric-trend" id="pace-trend">--</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Consistency Score</div>
+                            <div class="metric-value-container">
+                                <span class="value" id="consistency-score">--</span>
+                                <span class="unit">s variance</span>
+                            </div>
+                            <div class="metric-trend" id="consistency-trend">Stable performance</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Toughness Factor</div>
+                            <div class="metric-value-container">
+                                <span class="value" id="toughness-factor">--</span>
+                                <span class="unit">m/km</span>
+                            </div>
+                            <div class="metric-trend" id="toughness-trend">Avg difficulty</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Recent Trend</div>
+                            <div class="metric-value-container">
+                                <span class="value" id="recent-trend">--</span>
+                            </div>
+                            <div class="metric-trend" id="overall-trend">vs. average</div>
+                        </div>
                     </div>
-                    <div class="metric-card">
-                        <h3>Toughness Factor</h3>
-                        <div class="value" id="toughness-factor">--</div>
-                        <div class="unit">m gained / km</div>
-                        <p class="description">Average elevation gain per kilometer.</p>
-                    </div>
-                    <div class="metric-card">
-                        <h3>Recent Trend</h3>
-                        <div class="value" id="recent-trend">--</div>
-                        <div class="unit">vs. previous</div>
-                        <p class="description">Comparison of latest run pace to average.</p>
-                    </div>
-                </div>
+                </section>
 
-                <div class="activities-section">
-                    <h2>Latest 10 Runs</h2>
-                    <table class="activities-table">
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Name</th>
-                                <th>Distance</th>
-                                <th>Time</th>
-                                <th>Pace</th>
-                                <th>Elevation</th>
-                                <th>HR (Avg)</th>
-                            </tr>
-                        </thead>
-                        <tbody id="activities-list">
-                            <!-- Activities will be injected here -->
-                        </tbody>
-                    </table>
-                </div>
+                <section class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Activity Trends</h2>
+                        <div class="chart-controls">
+                            <span class="active">Pace Trend</span>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <canvas id="trends-chart"></canvas>
+                    </div>
+                </section>
+
+                <section class="dashboard-section">
+                    <div class="section-header">
+                        <h2>Latest 10 Runs</h2>
+                        <a href="https://www.strava.com/athlete/training" target="_blank" class="text-link">View all on Strava</a>
+                    </div>
+                    <div class="table-container">
+                        <table class="activities-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Title</th>
+                                    <th>Distance</th>
+                                    <th>Time</th>
+                                    <th>Pace</th>
+                                    <th>Elevation</th>
+                                    <th>Heart Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activities-list">
+                                <!-- Activities will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
             </div>
         </main>
+
+        <footer class="main-footer">
+            <p>&copy; 2024 Strava Running Dashboard. Data synced from Strava API.</p>
+        </footer>
     </div>
 
     <script src="script.js"></script>
