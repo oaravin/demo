@@ -5,6 +5,22 @@
     --text-color: #333;
     --heading-font: 'Inter', sans-serif;
     --body-font: 'Roboto', sans-serif;
+    --header-bg: #fff;
+    --section-border: #eee;
+    --secondary-bg: #f9f9f9;
+    --table-border: #ddd;
+    --muted-text: #777;
+}
+
+body.dark-mode {
+    --primary-color: #ecf0f1;
+    --background-color: #121212;
+    --text-color: #e0e0e0;
+    --header-bg: #1e1e1e;
+    --section-border: #333;
+    --secondary-bg: #1e1e1e;
+    --table-border: #444;
+    --muted-text: #aaa;
 }
 
 body {
@@ -19,7 +35,7 @@ body {
 header {
     position: sticky;
     top: 0;
-    background: #fff;
+    background: var(--header-bg);
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     z-index: 1000;
 }
@@ -31,6 +47,23 @@ nav {
     padding: 1rem 2rem;
     max-width: 1200px;
     margin: 0 auto;
+}
+
+#theme-toggle {
+    background: transparent;
+    border: 2px solid var(--text-color);
+    color: var(--text-color);
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: var(--heading-font);
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+#theme-toggle:hover {
+    background: var(--text-color);
+    color: var(--background-color);
 }
 
 .nav-links a {
@@ -57,7 +90,7 @@ main {
 
 section {
     padding: 4rem 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--section-border);
 }
 
 .hero {
@@ -93,13 +126,13 @@ table {
 }
 
 th, td {
-    border: 1px solid #ddd;
+    border: 1px solid var(--table-border);
     padding: 1rem;
     text-align: left;
 }
 
 th {
-    background-color: #f9f9f9;
+    background-color: var(--secondary-bg);
 }
 
 .cta-button {
@@ -114,7 +147,7 @@ th {
 }
 
 footer {
-    background: #f9f9f9;
+    background: var(--secondary-bg);
     padding: 2rem;
     text-align: center;
 }
@@ -142,5 +175,5 @@ footer {
 .copyright {
     margin-top: 2rem;
     font-size: 0.9rem;
-    color: #777;
+    color: var(--muted-text);
 }
