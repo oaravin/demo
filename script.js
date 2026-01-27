@@ -152,7 +152,7 @@ async function fetchProfile() {
 
 async function fetchActivities() {
     try {
-        const res = await fetch('https://www.strava.com/api/v3/athlete/activities?per_page=10&type=Run', {
+        const res = await fetch('/api/activities', {
             headers: { 'Authorization': `Bearer ${state.accessToken}` }
         });
         if (!res.ok) {
