@@ -3,6 +3,11 @@ const DEFAULT_CLIENT_ID = '184754';
 const DEFAULT_CLIENT_SECRET = 'ad0a51b8a437acdd95a4c62e84cb6084c101159c';
 const DEFAULT_ACCESS_TOKEN = '3f4e14e2778f1dc2d4601741cbd26cb53a9bccac';
 
+// Supabase Configuration
+const SUPABASE_URL = 'https://hcyfivtzpzrwilvwdppc.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhjeWZpdnR6cHpyd2lsdndkcHBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjkyMTI1NjIsImV4cCI6MjA4NDc4ODU2Mn0.VfvJmcfzAx8iAN7UkYCWRSQ-MFRei8AnJLbN2DY8Ytc';
+const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 // State
 let state = {
     accessToken: localStorage.getItem('strava_access_token') || DEFAULT_ACCESS_TOKEN,
@@ -141,12 +146,17 @@ async function fetchProfile() {
         const res = await fetch('https://www.strava.com/api/v3/athlete', {
             headers: { 'Authorization': `Bearer ${state.accessToken}` }
         });
-        if (!res.ok) return false;
+        if (!res.ok) {
+            // Try fallback to Supabase
+            return await fetchProfileFromSupabase();
+        }
         state.athlete = await res.json();
+        // Cache to Supabase (async)
+        cacheAthleteToSupabase(state.athlete);
         return true;
     } catch (e) {
         console.error(e);
-        return false;
+        return await fetchProfileFromSupabase();
     }
 }
 
@@ -158,13 +168,95 @@ async function fetchActivities() {
         if (!res.ok) {
             const err = await res.json();
             console.warn('Fetch Activities Failed:', err);
-            return false;
+            return await fetchActivitiesFromSupabase();
         }
         state.activities = await res.json();
+        // Cache to Supabase (async)
+        cacheActivitiesToSupabase(state.activities);
         return true;
     } catch (e) {
         console.error(e);
+        return await fetchActivitiesFromSupabase();
+    }
+}
+
+async function fetchProfileFromSupabase() {
+    try {
+        const { data, error } = await _supabase
+            .from('athletes')
+            .select('*')
+            .limit(1)
+            .single();
+        if (error || !data) return false;
+        state.athlete = {
+            id: data.id,
+            firstname: data.firstname,
+            lastname: data.lastname,
+            profile: data.profile_img,
+            city: data.city,
+            state: data.state
+        };
+        return true;
+    } catch (e) {
         return false;
+    }
+}
+
+async function fetchActivitiesFromSupabase() {
+    try {
+        const { data, error } = await _supabase
+            .from('activities')
+            .select('*')
+            .order('start_date', { ascending: false })
+            .limit(10);
+        if (error || !data || data.length === 0) return false;
+        state.activities = data.map(a => ({
+            id: a.id,
+            start_date: a.start_date,
+            name: a.name,
+            distance: a.distance,
+            moving_time: a.moving_time,
+            total_elevation_gain: a.total_elevation_gain,
+            average_heartrate: a.average_heartrate,
+            type: a.type
+        }));
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+async function cacheAthleteToSupabase(athlete) {
+    try {
+        await _supabase.from('athletes').upsert({
+            id: athlete.id,
+            firstname: athlete.firstname,
+            lastname: athlete.lastname,
+            profile_img: athlete.profile,
+            city: athlete.city,
+            state: athlete.state
+        });
+    } catch (e) {
+        console.warn('Failed to cache athlete to Supabase:', e);
+    }
+}
+
+async function cacheActivitiesToSupabase(activities) {
+    try {
+        const formatted = activities.map(a => ({
+            id: a.id,
+            start_date: a.start_date,
+            name: a.name,
+            distance: a.distance,
+            moving_time: a.moving_time,
+            total_elevation_gain: a.total_elevation_gain,
+            average_heartrate: a.average_heartrate,
+            type: a.type,
+            athlete_id: state.athlete?.id
+        }));
+        await _supabase.from('activities').upsert(formatted);
+    } catch (e) {
+        console.warn('Failed to cache activities to Supabase:', e);
     }
 }
 
