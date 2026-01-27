@@ -17,7 +17,10 @@
                 <a href="#demo">Demo</a>
                 <a href="#get-started">Get Started</a>
             </div>
-            <a href="https://jules.google.com" class="nav-button">Try Jules Today</a>
+            <div style="display: flex; align-items: center;">
+                <a href="https://jules.google.com" class="nav-button">Try Jules Today</a>
+                <button id="theme-toggle">🌙 Dark Mode</button>
+            </div>
         </nav>
     </header>
 
@@ -88,6 +91,10 @@
                     <h4>Privacy-Focused</h4>
                     <p>Runs in an isolated sandbox; your code is not used for training.</p>
                 </div>
+                <div class="feature">
+                    <h4>MCP Native</h4>
+                    <p>Seamlessly integrates with the Model Context Protocol (MCP) for powerful tool extensions.</p>
+                </div>
             </div>
         </section>
 
@@ -128,6 +135,19 @@
         <section id="demo">
             <h2>Live Demo: Adding "Dark Mode" to a Web App</h2>
             <p>See how Jules takes a simple request from a GitHub issue, creates a plan, writes the code, and delivers a complete Pull Request—all in minutes.</p>
+            <div class="demo-container" style="background: var(--footer-bg); padding: 2rem; border-radius: 8px; margin-top: 2rem;">
+                <div class="demo-chat">
+                    <p><strong>User:</strong> Hey Jules, can you add a dark mode toggle to this landing page? Use CSS variables and persist the setting.</p>
+                    <p><strong>Jules:</strong> I've analyzed the project. I'll need to modify <code>index.html</code>, <code>style.css</code>, and <code>script.js</code>. Here is my plan...</p>
+                    <ul style="text-align: left; display: inline-block;">
+                        <li>Step 1: Define CSS variables for colors in <code>style.css</code>.</li>
+                        <li>Step 2: Add a <code>.dark-mode</code> class with overridden variables.</li>
+                        <li>Step 3: Add a toggle button in <code>index.html</code>.</li>
+                        <li>Step 4: Implement toggle logic in <code>script.js</code> with localStorage support.</li>
+                    </ul>
+                    <p><strong>Jules:</strong> Task complete! I've opened a <a href="#">Pull Request #42</a> with the changes. Check out the demo toggle in the header above!</p>
+                </div>
+            </div>
         </section>
 
         <section id="capabilities">
@@ -161,7 +181,7 @@
             <p>Jules is now in Public GA and free to start. No waitlist.</p>
             <a href="https://jules.google.com" class="cta-button">Sign Up with GitHub</a>
             <ul>
-                <li>Sign up at and connect your GitHub account.</li>
+                <li>Sign up at <a href="https://jules.google.com">jules.google.com</a> and connect your GitHub account.</li>
                 <li>Assign tasks via our web UI or directly within GitHub issues.</li>
                 <li>Get 15 free tasks per day to experiment and boost your productivity.</li>
             </ul>
