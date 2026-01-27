@@ -144,3 +144,55 @@ footer {
     font-size: 0.9rem;
     color: #777;
 }
+
+/* Dark Mode Support */
+body.dark-mode {
+    --background-color: #121212;
+    --text-color: #ffffff;
+}
+
+body.dark-mode header {
+    background: #1e1e1e;
+    border-bottom: 1px solid #333;
+}
+
+body.dark-mode footer {
+    background: #1e1e1e;
+}
+
+body.dark-mode section {
+    border-bottom: 1px solid #333;
+}
+
+body.dark-mode th {
+    background-color: #1e1e1e;
+    color: var(--text-color);
+    border-color: #333;
+}
+
+body.dark-mode td {
+    border-color: #333;
+}
+
+body.dark-mode .copyright {
+    color: #aaa;
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--text-color);
+    background: transparent;
+    color: var(--text-color);
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: var(--heading-font);
+    font-weight: 700;
+    margin-right: 1rem;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--text-color);
+    color: var(--background-color);
+}
