@@ -18,9 +18,14 @@ const dashboard = document.getElementById('dashboard');
 const userProfile = document.getElementById('user-profile');
 const authForm = document.getElementById('auth-form');
 const authError = document.getElementById('auth-error');
+const themeToggle = document.getElementById('theme-toggle');
 
 // Init
 async function init() {
+    // Initialize Theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
     // Check for file protocol
     if (window.location.protocol === 'file:') {
         showFileProtocolWarning();
@@ -52,6 +57,15 @@ async function init() {
 
     // 4. Setup Event Listeners
     if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+    if (themeToggle) themeToggle.addEventListener('click', toggleTheme);
+}
+
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
 }
 
 function showFileProtocolWarning() {
