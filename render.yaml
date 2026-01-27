@@ -1,0 +1,6 @@
+services:
+  - type: static
+    name: demo-lagos
+    env: static
+    buildCommand: null
+    publishPath: .
