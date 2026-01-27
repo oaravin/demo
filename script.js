@@ -9,7 +9,8 @@ let state = {
     clientId: DEFAULT_CLIENT_ID,
     clientSecret: localStorage.getItem('strava_client_secret') || DEFAULT_CLIENT_SECRET,
     athlete: null,
-    activities: []
+    activities: [],
+    chart: null
 };
 
 // DOM Elements
@@ -18,18 +19,13 @@ const dashboard = document.getElementById('dashboard');
 const userProfile = document.getElementById('user-profile');
 const authForm = document.getElementById('auth-form');
 const authError = document.getElementById('auth-error');
+const btnDisconnect = document.getElementById('btn-disconnect');
 
 // Init
 async function init() {
     // Check for file protocol
     if (window.location.protocol === 'file:') {
         showFileProtocolWarning();
-    }
-
-    // Show current domain hint
-    const domainHint = document.getElementById('domain-hint');
-    if (domainHint) {
-        domainHint.innerText = window.location.hostname;
     }
 
     // 1. Check for OAuth Callback Code
@@ -43,7 +39,7 @@ async function init() {
         window.history.replaceState({}, document.title, window.location.pathname);
     }
 
-    // 2. Pre-fill form if needed (though mostly hidden now)
+    // 2. Pre-fill form if needed
     const secretInput = document.getElementById('client-secret');
     if (secretInput) secretInput.value = state.clientSecret;
 
@@ -52,6 +48,7 @@ async function init() {
 
     // 4. Setup Event Listeners
     if (authForm) authForm.addEventListener('submit', handleAuthSubmit);
+    if (btnDisconnect) btnDisconnect.addEventListener('click', handleDisconnect);
 }
 
 function showFileProtocolWarning() {
@@ -73,7 +70,6 @@ function showFileProtocolWarning() {
 
 async function handleTokenExchange(code, clientId, clientSecret) {
     try {
-        // Strava requires POST body parameters, usually x-www-form-urlencoded
         const body = new URLSearchParams({
             client_id: clientId,
             client_secret: clientSecret,
@@ -90,7 +86,6 @@ async function handleTokenExchange(code, clientId, clientSecret) {
         if (data.access_token) {
             state.accessToken = data.access_token;
             localStorage.setItem('strava_access_token', data.access_token);
-            // If we got a refresh token, we should store it too, but omitting for simplicity
         } else {
             console.error('Token Exchange Failed:', data);
             alert('Failed to exchange token. Check console for details.');
@@ -108,32 +103,31 @@ async function loadData() {
     const profileSuccess = await fetchProfile();
 
     if (profileSuccess) {
-        // Render Profile
         renderProfile();
-
-        // Fetch Activities
         const activitiesSuccess = await fetchActivities();
 
         if (activitiesSuccess) {
             authSection.classList.add('hidden');
             dashboard.classList.remove('hidden');
+            btnDisconnect.classList.remove('hidden');
             renderDashboard();
         } else {
-            // Profile loaded, but Activities failed (likely scope issue)
-            showAuthError('<strong>Permission Error:</strong> Connected, but cannot read activities. Please re-connect to grant "activity:read_all" permission.');
+            showAuthError('Connected, but cannot read activities. Please re-connect to grant permission.');
         }
     } else {
-        // Profile failed (likely invalid token)
         userProfile.innerHTML = '';
-        showAuthError('<strong>Authentication Failed:</strong> Access token is invalid or expired. Please connect again.');
+        authSection.classList.remove('hidden');
+        dashboard.classList.add('hidden');
+        btnDisconnect.classList.add('hidden');
     }
 }
 
 function showAuthError(msg) {
     authSection.classList.remove('hidden');
     dashboard.classList.add('hidden');
+    btnDisconnect.classList.add('hidden');
     authError.classList.remove('hidden');
-    authError.innerHTML = msg;
+    authError.innerHTML = `<strong>Error:</strong> ${msg}`;
 }
 
 async function fetchProfile() {
@@ -155,11 +149,7 @@ async function fetchActivities() {
         const res = await fetch('https://www.strava.com/api/v3/athlete/activities?per_page=10&type=Run', {
             headers: { 'Authorization': `Bearer ${state.accessToken}` }
         });
-        if (!res.ok) {
-            const err = await res.json();
-            console.warn('Fetch Activities Failed:', err);
-            return false;
-        }
+        if (!res.ok) return false;
         state.activities = await res.json();
         return true;
     } catch (e) {
@@ -172,11 +162,11 @@ function renderProfile() {
     if (!state.athlete) return;
     const a = state.athlete;
     userProfile.innerHTML = `
-        <img src="${a.profile}" alt="${a.firstname}" class="user-avatar">
         <div class="user-info">
             <span class="user-name">${a.firstname} ${a.lastname}</span>
-            <span class="user-location">${a.city || ''}, ${a.state || ''}</span>
+            <span class="user-location">${a.city || ''}${a.city && a.state ? ', ' : ''}${a.state || ''}</span>
         </div>
+        <img src="${a.profile}" alt="${a.firstname}" class="user-avatar">
     `;
 }
 
@@ -185,37 +175,48 @@ function renderDashboard() {
     const listBody = document.getElementById('activities-list');
     listBody.innerHTML = '';
 
-    // Calculate Metrics
     let totalDist = 0;
-    let totalTime = 0;
     let totalElev = 0;
     let paces = [];
+    let chartData = [];
 
-    acts.forEach(act => {
+    acts.reverse().forEach(act => { // Reverse for chronological chart
         const date = new Date(act.start_date).toLocaleDateString();
         const distKm = act.distance / 1000;
         totalDist += distKm;
         const timeMin = act.moving_time / 60;
-        totalTime += timeMin;
-
         const paceDec = timeMin / distKm;
         paces.push(paceDec);
+
+        totalElev += act.total_elevation_gain;
+
+        chartData.push({
+            date: date,
+            pace: paceDec,
+            distance: distKm
+        });
+    });
+
+    // Re-reverse for table (latest first)
+    acts.reverse().forEach(act => {
+        const date = new Date(act.start_date).toLocaleDateString();
+        const distKm = act.distance / 1000;
+        const timeMin = act.moving_time / 60;
+        const paceDec = timeMin / distKm;
         const paceMin = Math.floor(paceDec);
         const paceSec = Math.round((paceDec - paceMin) * 60);
         const paceStr = `${paceMin}:${paceSec.toString().padStart(2, '0')}`;
-
-        totalElev += act.total_elevation_gain;
         const hr = act.average_heartrate ? Math.round(act.average_heartrate) : '-';
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
             <td>${date}</td>
-            <td>${act.name}</td>
+            <td><strong>${act.name}</strong></td>
             <td>${distKm.toFixed(2)} km</td>
             <td>${formatTime(act.moving_time)}</td>
             <td>${paceStr} /km</td>
             <td>${act.total_elevation_gain} m</td>
-            <td>${hr}</td>
+            <td>${hr} bpm</td>
         `;
         listBody.appendChild(tr);
     });
@@ -229,16 +230,81 @@ function renderDashboard() {
         const variance = paces.reduce((acc, val) => acc + Math.pow(val - avgPaceDec, 2), 0) / paces.length;
         const stdDev = Math.sqrt(variance);
         const stdDevSec = Math.round(stdDev * 60);
-        document.getElementById('consistency-score').innerText = `±${stdDevSec}s`;
+        document.getElementById('consistency-score').innerText = stdDevSec;
 
         const toughness = totalDist > 0 ? (totalElev / totalDist).toFixed(1) : 0;
         document.getElementById('toughness-factor').innerText = toughness;
 
-        const lastPace = paces[0];
-        const diff = lastPace - avgPaceDec;
+        const latestPace = paces[paces.length - 1];
+        const diff = latestPace - avgPaceDec;
         const trendText = diff < 0 ? 'Faster 🚀' : 'Slower 🐢';
         document.getElementById('recent-trend').innerText = trendText;
+
+        // Visual trends
+        const paceTrend = document.getElementById('pace-trend');
+        if (diff < 0) {
+            paceTrend.innerText = '↑ Improving';
+            paceTrend.className = 'metric-trend';
+        } else {
+            paceTrend.innerText = '↓ Slower than avg';
+            paceTrend.className = 'metric-trend negative';
+        }
+
+        renderChart(chartData);
     }
+}
+
+function renderChart(data) {
+    const ctx = document.getElementById('trends-chart').getContext('2d');
+
+    if (state.chart) {
+        state.chart.destroy();
+    }
+
+    state.chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: data.map(d => d.date),
+            datasets: [{
+                label: 'Pace (min/km)',
+                data: data.map(d => d.pace),
+                borderColor: '#fc4c02',
+                backgroundColor: 'rgba(252, 76, 2, 0.1)',
+                fill: true,
+                tension: 0.4,
+                pointRadius: 4,
+                pointBackgroundColor: '#fc4c02'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    reverse: true, // Lower pace is better
+                    title: {
+                        display: true,
+                        text: 'Pace (min/km)'
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            const val = context.parsed.y;
+                            const min = Math.floor(val);
+                            const sec = Math.round((val - min) * 60);
+                            return `Pace: ${min}:${sec.toString().padStart(2, '0')} /km`;
+                        }
+                    }
+                }
+            }
+        }
+    });
 }
 
 function formatTime(seconds) {
@@ -251,34 +317,23 @@ function formatTime(seconds) {
 
 function handleAuthSubmit(e) {
     e.preventDefault();
-
-    // Check protocol again
-    if (window.location.protocol === 'file:') {
-        alert('Cannot connect via file:// protocol. Please run a local server (e.g. python3 -m http.server) and access via http://localhost:8000');
-        return;
-    }
-
-    const clientId = state.clientId;
     const clientSecret = document.getElementById('client-secret').value;
-
-    // Update secret in state/storage just in case user changed it
     state.clientSecret = clientSecret;
     localStorage.setItem('strava_client_secret', clientSecret);
 
-    // Clean redirect URI: remove index.html and trailing slashes to minimize mismatch errors
     let redirectUri = window.location.href.split('?')[0];
-    redirectUri = redirectUri.replace(/\/index\.html$/, ''); // Remove index.html
-    redirectUri = redirectUri.replace(/\/$/, ''); // Remove trailing slash
-
-    // If we are at root, redirectUri might be empty string relative to origin? No, href includes origin.
-    // e.g. http://localhost:8000 -> http://localhost:8000
+    redirectUri = redirectUri.replace(/\/index\.html$/, '').replace(/\/$/, '');
 
     const scope = 'activity:read_all';
-
-    // Strava OAuth URL
-    const authUrl = `https://www.strava.com/oauth/authorize?client_id=${clientId}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&approval_prompt=force&scope=${scope}`;
+    const authUrl = `https://www.strava.com/oauth/authorize?client_id=${state.clientId}&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&approval_prompt=force&scope=${scope}`;
 
     window.location.href = authUrl;
+}
+
+function handleDisconnect() {
+    localStorage.removeItem('strava_access_token');
+    localStorage.removeItem('strava_client_secret');
+    window.location.reload();
 }
 
 // Start
