@@ -1,3 +1,11 @@
+import { neon } from 'https://cdn.jsdelivr.net/npm/@neondatabase/serverless@0.10.4/+esm';
+
+// Neon Configuration
+// WARNING: In a production environment, database credentials should never be exposed in client-side code.
+// They should be stored in environment variables and accessed through a secure backend or proxy.
+const NEON_CONNECTION_STRING = 'postgresql://neondb_owner:npg_dACNI70GqhxJ@ep-lucky-sun-aecdacqu-pooler.c-2.us-east-2.aws.neon.tech/neondb';
+const sql = neon(NEON_CONNECTION_STRING);
+
 // Provided Credentials
 const DEFAULT_CLIENT_ID = '184754';
 const DEFAULT_CLIENT_SECRET = 'ad0a51b8a437acdd95a4c62e84cb6084c101159c';
@@ -136,16 +144,90 @@ function showAuthError(msg) {
     authError.innerHTML = msg;
 }
 
+async function cacheProfile(athlete) {
+    try {
+        await sql`
+            INSERT INTO athletes (id, firstname, lastname, profile_img, city, state)
+            VALUES (${athlete.id}, ${athlete.firstname}, ${athlete.lastname}, ${athlete.profile}, ${athlete.city}, ${athlete.state})
+            ON CONFLICT (id) DO UPDATE SET
+                firstname = EXCLUDED.firstname,
+                lastname = EXCLUDED.lastname,
+                profile_img = EXCLUDED.profile_img,
+                city = EXCLUDED.city,
+                state = EXCLUDED.state
+        `;
+    } catch (err) {
+        console.error('Error caching profile:', err);
+    }
+}
+
+async function cacheActivities(activities) {
+    try {
+        if (!activities || activities.length === 0) return;
+
+        // Execute inserts in parallel for better performance
+        await Promise.all(activities.map(act => sql`
+            INSERT INTO activities (id, start_date, name, distance, moving_time, total_elevation_gain, average_heartrate, type)
+            VALUES (${act.id}, ${act.start_date}, ${act.name}, ${act.distance}, ${act.moving_time}, ${act.total_elevation_gain}, ${act.average_heartrate || null}, ${act.type})
+            ON CONFLICT (id) DO UPDATE SET
+                start_date = EXCLUDED.start_date,
+                name = EXCLUDED.name,
+                distance = EXCLUDED.distance,
+                moving_time = EXCLUDED.moving_time,
+                total_elevation_gain = EXCLUDED.total_elevation_gain,
+                average_heartrate = EXCLUDED.average_heartrate,
+                type = EXCLUDED.type
+        `));
+    } catch (err) {
+        console.error('Error caching activities:', err);
+    }
+}
+
 async function fetchProfile() {
     try {
         const res = await fetch('https://www.strava.com/api/v3/athlete', {
             headers: { 'Authorization': `Bearer ${state.accessToken}` }
         });
-        if (!res.ok) return false;
-        state.athlete = await res.json();
-        return true;
+        if (res.ok) {
+            state.athlete = await res.json();
+            await cacheProfile(state.athlete);
+            return true;
+        }
+        // Fallback to cache
+        const cached = await sql`SELECT * FROM athletes LIMIT 1`;
+        if (cached && cached.length > 0) {
+            const a = cached[0];
+            state.athlete = {
+                id: a.id,
+                firstname: a.firstname,
+                lastname: a.lastname,
+                profile: a.profile_img,
+                city: a.city,
+                state: a.state
+            };
+            return true;
+        }
+        return false;
     } catch (e) {
         console.error(e);
+        // Fallback
+        try {
+            const cached = await sql`SELECT * FROM athletes LIMIT 1`;
+            if (cached && cached.length > 0) {
+                const a = cached[0];
+                state.athlete = {
+                    id: a.id,
+                    firstname: a.firstname,
+                    lastname: a.lastname,
+                    profile: a.profile_img,
+                    city: a.city,
+                    state: a.state
+                };
+                return true;
+            }
+        } catch (dbErr) {
+            console.error('Database fallback failed:', dbErr);
+        }
         return false;
     }
 }
@@ -155,15 +237,30 @@ async function fetchActivities() {
         const res = await fetch('https://www.strava.com/api/v3/athlete/activities?per_page=10&type=Run', {
             headers: { 'Authorization': `Bearer ${state.accessToken}` }
         });
-        if (!res.ok) {
-            const err = await res.json();
-            console.warn('Fetch Activities Failed:', err);
-            return false;
+        if (res.ok) {
+            state.activities = await res.json();
+            await cacheActivities(state.activities);
+            return true;
         }
-        state.activities = await res.json();
-        return true;
+        // Fallback to cache
+        const cached = await sql`SELECT * FROM activities WHERE type = 'Run' ORDER BY start_date DESC LIMIT 10`;
+        if (cached && cached.length > 0) {
+            state.activities = cached;
+            return true;
+        }
+        return false;
     } catch (e) {
         console.error(e);
+        // Fallback
+        try {
+            const cached = await sql`SELECT * FROM activities WHERE type = 'Run' ORDER BY start_date DESC LIMIT 10`;
+            if (cached && cached.length > 0) {
+                state.activities = cached;
+                return true;
+            }
+        } catch (dbErr) {
+            console.error('Database fallback failed:', dbErr);
+        }
         return false;
     }
 }

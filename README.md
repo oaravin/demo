@@ -19,3 +19,11 @@ A lightweight dashboard that connects to your Strava account to visualize intere
 
 ## Setup
 No build process required. Just open the `index.html` file.
+
+## Database Caching
+This app now supports caching Strava data in a Neon database for faster subsequent loads and offline support.
+
+### Setup Database
+1. Create a Neon project.
+2. Run the SQL in `schema.sql` to create the necessary tables.
+3. Update the `NEON_CONNECTION_STRING` in `script.js` with your project's connection string.
