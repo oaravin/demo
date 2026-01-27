@@ -5,6 +5,26 @@
     --text-color: #333;
     --heading-font: 'Inter', sans-serif;
     --body-font: 'Roboto', sans-serif;
+    --header-bg: #ffffff;
+    --header-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    --footer-bg: #f9f9f9;
+    --section-border: #eee;
+    --table-border: #ddd;
+    --table-header-bg: #f9f9f9;
+    --text-muted: #777;
+}
+
+[data-theme="dark"] {
+    --primary-color: #ecf0f1;
+    --background-color: #121212;
+    --text-color: #e0e0e0;
+    --header-bg: #1e1e1e;
+    --header-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    --footer-bg: #1e1e1e;
+    --section-border: #333;
+    --table-border: #444;
+    --table-header-bg: #1e1e1e;
+    --text-muted: #aaa;
 }
 
 body {
@@ -14,14 +34,16 @@ body {
     padding: 0;
     background: var(--background-color);
     color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
 }
 
 header {
     position: sticky;
     top: 0;
-    background: #fff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background: var(--header-bg);
+    box-shadow: var(--header-shadow);
     z-index: 1000;
+    transition: background-color 0.3s, box-shadow 0.3s;
 }
 
 nav {
@@ -47,6 +69,10 @@ nav {
     border-radius: 5px;
     text-decoration: none;
     font-weight: 700;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
 }
 
 main {
@@ -57,7 +83,7 @@ main {
 
 section {
     padding: 4rem 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--section-border);
 }
 
 .hero {
@@ -93,13 +119,13 @@ table {
 }
 
 th, td {
-    border: 1px solid #ddd;
+    border: 1px solid var(--table-border);
     padding: 1rem;
     text-align: left;
 }
 
 th {
-    background-color: #f9f9f9;
+    background-color: var(--table-header-bg);
 }
 
 .cta-button {
@@ -114,9 +140,10 @@ th {
 }
 
 footer {
-    background: #f9f9f9;
+    background: var(--footer-bg);
     padding: 2rem;
     text-align: center;
+    transition: background-color 0.3s;
 }
 
 .footer-content {
@@ -142,5 +169,5 @@ footer {
 .copyright {
     margin-top: 2rem;
     font-size: 0.9rem;
-    color: #777;
+    color: var(--text-muted);
 }
