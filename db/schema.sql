@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS strava_cache (
+    athlete_id BIGINT PRIMARY KEY,
+    data JSONB,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

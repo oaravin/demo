@@ -104,28 +104,36 @@ async function handleTokenExchange(code, clientId, clientSecret) {
 async function loadData() {
     userProfile.innerHTML = '<span class="loading-text">Loading...</span>';
 
-    // Fetch Athlete Profile
-    const profileSuccess = await fetchProfile();
+    try {
+        const res = await fetch('/api/strava', {
+            headers: { 'Authorization': `Bearer ${state.accessToken}` }
+        });
 
-    if (profileSuccess) {
-        // Render Profile
-        renderProfile();
-
-        // Fetch Activities
-        const activitiesSuccess = await fetchActivities();
-
-        if (activitiesSuccess) {
-            authSection.classList.add('hidden');
-            dashboard.classList.remove('hidden');
-            renderDashboard();
-        } else {
-            // Profile loaded, but Activities failed (likely scope issue)
-            showAuthError('<strong>Permission Error:</strong> Connected, but cannot read activities. Please re-connect to grant "activity:read_all" permission.');
+        if (!res.ok) {
+            if (res.status === 401) {
+                 userProfile.innerHTML = '';
+                 showAuthError('<strong>Authentication Failed:</strong> Access token is invalid or expired. Please connect again.');
+                 return;
+            }
+            const err = await res.json();
+            console.warn('Fetch Failed:', err);
+            showAuthError(`<strong>Error:</strong> Failed to load data. ${err.error || ''}`);
+            return;
         }
-    } else {
-        // Profile failed (likely invalid token)
+
+        const data = await res.json();
+        state.athlete = data.athlete;
+        state.activities = data.activities;
+
+        renderProfile();
+        authSection.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        renderDashboard();
+
+    } catch (e) {
+        console.error(e);
         userProfile.innerHTML = '';
-        showAuthError('<strong>Authentication Failed:</strong> Access token is invalid or expired. Please connect again.');
+        showAuthError('<strong>Network Error:</strong> Failed to connect to server.');
     }
 }
 
@@ -134,38 +142,6 @@ function showAuthError(msg) {
     dashboard.classList.add('hidden');
     authError.classList.remove('hidden');
     authError.innerHTML = msg;
-}
-
-async function fetchProfile() {
-    try {
-        const res = await fetch('https://www.strava.com/api/v3/athlete', {
-            headers: { 'Authorization': `Bearer ${state.accessToken}` }
-        });
-        if (!res.ok) return false;
-        state.athlete = await res.json();
-        return true;
-    } catch (e) {
-        console.error(e);
-        return false;
-    }
-}
-
-async function fetchActivities() {
-    try {
-        const res = await fetch('https://www.strava.com/api/v3/athlete/activities?per_page=10&type=Run', {
-            headers: { 'Authorization': `Bearer ${state.accessToken}` }
-        });
-        if (!res.ok) {
-            const err = await res.json();
-            console.warn('Fetch Activities Failed:', err);
-            return false;
-        }
-        state.activities = await res.json();
-        return true;
-    } catch (e) {
-        console.error(e);
-        return false;
-    }
 }
 
 function renderProfile() {
