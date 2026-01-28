@@ -5,6 +5,27 @@
     --text-color: #333;
     --heading-font: 'Inter', sans-serif;
     --body-font: 'Roboto', sans-serif;
+    --header-bg: #fff;
+    --footer-bg: #f9f9f9;
+    --section-border: #eee;
+    --table-border: #ddd;
+    --th-bg: #f9f9f9;
+    --copyright-color: #777;
+    --shadow-color: rgba(0,0,0,0.1);
+}
+
+[data-theme="dark"] {
+    --primary-color: #ecf0f1;
+    --secondary-color: #3498db;
+    --background-color: #121212;
+    --text-color: #e0e0e0;
+    --header-bg: #1e1e1e;
+    --footer-bg: #1e1e1e;
+    --section-border: #333;
+    --table-border: #444;
+    --th-bg: #2c2c2c;
+    --copyright-color: #aaa;
+    --shadow-color: rgba(255,255,255,0.05);
 }
 
 body {
@@ -19,8 +40,8 @@ body {
 header {
     position: sticky;
     top: 0;
-    background: #fff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background: var(--header-bg);
+    box-shadow: 0 2px 4px var(--shadow-color);
     z-index: 1000;
 }
 
@@ -40,6 +61,30 @@ nav {
     font-weight: 700;
 }
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.2rem;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+}
+
+#theme-toggle:hover {
+    background-color: rgba(0,0,0,0.05);
+}
+
+[data-theme="dark"] #theme-toggle:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
 .nav-button {
     background-color: var(--secondary-color);
     color: #fff;
@@ -57,7 +102,7 @@ main {
 
 section {
     padding: 4rem 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--section-border);
 }
 
 .hero {
@@ -93,13 +138,13 @@ table {
 }
 
 th, td {
-    border: 1px solid #ddd;
+    border: 1px solid var(--table-border);
     padding: 1rem;
     text-align: left;
 }
 
 th {
-    background-color: #f9f9f9;
+    background-color: var(--th-bg);
 }
 
 .cta-button {
@@ -114,7 +159,7 @@ th {
 }
 
 footer {
-    background: #f9f9f9;
+    background: var(--footer-bg);
     padding: 2rem;
     text-align: center;
 }
@@ -142,5 +187,5 @@ footer {
 .copyright {
     margin-top: 2rem;
     font-size: 0.9rem;
-    color: #777;
+    color: var(--copyright-color);
 }
