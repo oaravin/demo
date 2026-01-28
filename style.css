@@ -5,6 +5,24 @@
     --text-color: #333;
     --heading-font: 'Inter', sans-serif;
     --body-font: 'Roboto', sans-serif;
+    --header-bg: #fff;
+    --section-border: #eee;
+    --table-border: #ddd;
+    --table-header-bg: #f9f9f9;
+    --footer-bg: #f9f9f9;
+    --copyright-color: #777;
+}
+
+[data-theme="dark"] {
+    --background-color: #121212;
+    --text-color: #e0e0e0;
+    --header-bg: #1e1e1e;
+    --section-border: #333;
+    --table-border: #444;
+    --table-header-bg: #2c2c2c;
+    --footer-bg: #1e1e1e;
+    --copyright-color: #aaa;
+    --secondary-color: #3498db;
 }
 
 body {
@@ -19,7 +37,7 @@ body {
 header {
     position: sticky;
     top: 0;
-    background: #fff;
+    background: var(--header-bg);
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     z-index: 1000;
 }
@@ -40,6 +58,22 @@ nav {
     font-weight: 700;
 }
 
+.nav-actions {
+    display: flex;
+    align-items: center;
+}
+
+#theme-toggle {
+    margin-left: 1rem;
+    cursor: pointer;
+    border: none;
+    font-size: 1.2rem;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .nav-button {
     background-color: var(--secondary-color);
     color: #fff;
@@ -57,7 +91,7 @@ main {
 
 section {
     padding: 4rem 0;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--section-border);
 }
 
 .hero {
@@ -93,13 +127,13 @@ table {
 }
 
 th, td {
-    border: 1px solid #ddd;
+    border: 1px solid var(--table-border);
     padding: 1rem;
     text-align: left;
 }
 
 th {
-    background-color: #f9f9f9;
+    background-color: var(--table-header-bg);
 }
 
 .cta-button {
@@ -114,7 +148,7 @@ th {
 }
 
 footer {
-    background: #f9f9f9;
+    background: var(--footer-bg);
     padding: 2rem;
     text-align: center;
 }
@@ -142,5 +176,5 @@ footer {
 .copyright {
     margin-top: 2rem;
     font-size: 0.9rem;
-    color: #777;
+    color: var(--copyright-color);
 }
