@@ -6,7 +6,7 @@ const DEFAULT_ACCESS_TOKEN = '3f4e14e2778f1dc2d4601741cbd26cb53a9bccac';
 // State
 let state = {
     accessToken: localStorage.getItem('strava_access_token') || DEFAULT_ACCESS_TOKEN,
-    clientId: DEFAULT_CLIENT_ID,
+    clientId: localStorage.getItem('strava_client_id') || DEFAULT_CLIENT_ID,
     clientSecret: localStorage.getItem('strava_client_secret') || DEFAULT_CLIENT_SECRET,
     athlete: null,
     activities: [],
@@ -40,6 +40,9 @@ async function init() {
     }
 
     // 2. Pre-fill form if needed
+    const clientIdInput = document.getElementById('client-id');
+    if (clientIdInput) clientIdInput.value = state.clientId;
+
     const secretInput = document.getElementById('client-secret');
     if (secretInput) secretInput.value = state.clientSecret;
 
@@ -317,6 +320,10 @@ function formatTime(seconds) {
 
 function handleAuthSubmit(e) {
     e.preventDefault();
+    const clientId = document.getElementById('client-id').value;
+    state.clientId = clientId;
+    localStorage.setItem('strava_client_id', clientId);
+
     const clientSecret = document.getElementById('client-secret').value;
     state.clientSecret = clientSecret;
     localStorage.setItem('strava_client_secret', clientSecret);
@@ -333,6 +340,7 @@ function handleAuthSubmit(e) {
 function handleDisconnect() {
     localStorage.removeItem('strava_access_token');
     localStorage.removeItem('strava_client_secret');
+    localStorage.removeItem('strava_client_id');
     window.location.reload();
 }
 
