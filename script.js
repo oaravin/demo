@@ -2,6 +2,7 @@
 const DEFAULT_CLIENT_ID = '184754';
 const DEFAULT_CLIENT_SECRET = 'ad0a51b8a437acdd95a4c62e84cb6084c101159c';
 const DEFAULT_ACCESS_TOKEN = '3f4e14e2778f1dc2d4601741cbd26cb53a9bccac';
+const PROFILE_IMAGE_URL = 'https://lh3.googleusercontent.com/aida-public/AB6AXuCHAbrzOQAlvcIwtUJ1VZXmJ1dgbhRB68odGW5Fj-VcWa6Mk3dcW5Ci1fzGpXUI8zIebWQSgIb3CueQ_IMO-EP6nI8HNDmrxHb6n4zwdex0GM_c0VLCzmX6vzuG3MkQn26CTvPH5Ixo2sOeEYzYZPNeB_yit-LMuNw0tZz835W9U2qTmRPIp8CE7wSISY9CHRRaZ8BfzV9Pw68iw-Yjw2pHhyPiEeMT3R3fVxhcFsL6SZFpn1UGP9UoJuKmzRXOkxpJXRM6KNJa4ac';
 
 // State
 let state = {
@@ -166,7 +167,7 @@ function renderProfile() {
             <span class="user-name">${a.firstname} ${a.lastname}</span>
             <span class="user-location">${a.city || ''}${a.city && a.state ? ', ' : ''}${a.state || ''}</span>
         </div>
-        <img src="${a.profile}" alt="${a.firstname}" class="user-avatar">
+        <img src="${PROFILE_IMAGE_URL}" alt="${a.firstname}" class="user-avatar">
     `;
 }
 
