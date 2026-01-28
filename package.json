@@ -1,0 +1,24 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "description": "A lightweight dashboard that connects to your Strava account to visualize interesting running metrics not found in the standard Strava interface.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oaravin/demo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/oaravin/demo/issues"
+  },
+  "homepage": "https://github.com/oaravin/demo#readme",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2"
+  }
+}
