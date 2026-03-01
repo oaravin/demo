@@ -9,6 +9,7 @@ A lightweight dashboard that connects to your Strava account to visualize intere
     *   **Consistency Score:** Measures the variance in your pace.
     *   **Toughness Factor:** Elevation gain per kilometer.
     *   **Trend Analysis:** Compares your latest run to your recent average.
+*   **Data Persistence:** Caches activities in a Neon database for performance and reliability.
 
 ## How to Use
 1.  Open `index.html` in your browser.
@@ -17,5 +18,19 @@ A lightweight dashboard that connects to your Strava account to visualize intere
     *   Entering your Client ID allows the app to initiate a fresh OAuth flow to grant the `activity:read_all` scope.
 3.  Once connected, your latest 10 runs will be analyzed and displayed.
 
-## Setup
-No build process required. Just open the `index.html` file.
+## Setup & Deployment
+
+### Prerequisites
+*   Node.js installed.
+*   A Neon (Postgres) database.
+
+### Deployment (Vercel)
+This project is configured for Vercel.
+
+1.  Push the code to a Git repository.
+2.  Import the project into Vercel.
+3.  **Important:** You must set the Environment Variable `DATABASE_URL` in your Vercel Project Settings.
+    *   Value: Your Neon connection string (e.g., `postgres://user:password@host/neondb?sslmode=require`).
+
+### Local Development
+To run the backend locally, you need `vercel` CLI or a similar runner, and a `.env` file with `DATABASE_URL`.
